@@ -23,6 +23,7 @@ return {
     },
     settings = {
         yaml = {
+            format = { enable = false },
             editor = { formatOnType = false },
             schemas = {
                 -- GitHub CI workflows

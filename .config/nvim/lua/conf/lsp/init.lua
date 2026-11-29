@@ -15,9 +15,7 @@ vim.api.nvim_create_autocmd('FileType', {
     end,
 })
 
-vim.api.nvim_create_user_command('LspFormat', function()
-    vim.lsp.buf.format({ async = false })
-end, {})
+require('conf.lsp.format')
 
 vim.api.nvim_create_autocmd('LspAttach', {
     group = au,
@@ -297,7 +295,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end,
 }) ]]
 
-vim.lsp.on_type_formatting.enable()
 vim.lsp.codelens.enable()
 
 vim.lsp.config('*', {
@@ -312,6 +309,7 @@ vim.lsp.enable({
     'css_ls',
     -- 'demo_ls',
     'docker_compose_ls',
+    'dprint',
     'emmylua_ls',
     'expert',
     'gitlab_ci_ls',

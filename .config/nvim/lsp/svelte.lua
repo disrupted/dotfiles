@@ -34,6 +34,11 @@ local config = {
         end
     end,
     workspace_required = true,
+    -- formats with prettier
+    on_init = function(client)
+        client.server_capabilities.documentFormattingProvider = false
+        client.server_capabilities.documentRangeFormattingProvider = false
+    end,
     on_attach = function(client, bufnr)
         -- Workaround to trigger reloading JS/TS files
         -- See https://github.com/sveltejs/language-tools/issues/2008
