@@ -32,13 +32,14 @@
       "**/*.html",
       "**/*.vue",
       "**/*.svelte",
+      "**/*.astro",
       "**/*.jinja2",
     ],
   },
   "graphql": {},
   "includes": [
-    "**/*.{ts,tsx,js,jsx,cjs,mjs,json,jsonc,avsc,md,toml,css,html,vue,svelte,jinja2,yaml,yml,graphql,gql}",
-    "dockerfile",
+    "**/*.{ts,tsx,js,jsx,cjs,mjs,json,jsonc,avsc,md,toml,css,html,vue,svelte,astro,jinja2,yaml,yml,graphql,gql,dockerfile}",
+    "**/Dockerfile",
   ],
   "excludes": [
     "**/node_modules",
