@@ -31,7 +31,6 @@
 "brew-cask:datagrip" = "latest"
 "brew-cask:deskpad" = "latest"
 "brew-cask:font-meslo-lg-nerd-font" = "latest"
-"brew-cask:hammerspoon" = "latest"
 "brew-cask:home-assistant" = "latest"
 "brew-cask:iina" = "latest"
 # "brew-cask:keka" = "latest"
@@ -47,6 +46,12 @@
 "brew-cask:yaak" = "latest"
 "brew-cask:zen" = "latest"
 "brew-cask:tailscale" = "latest"
+
+[bootstrap.packages."macos-app:hammerspoon2"]
+version = "1.0.0-beta.4"
+url = "https://github.com/Hammerspoon/Hammerspoon2/releases/download/{{version}}/Hammerspoon-2-{{version}}.zip"
+sha256 = "6b56f0f11f31a1a5033895013c556a4a7ae2a88179f8abb80e4d59cfc6e9e35b"
+artifact = "Hammerspoon 2.app"
 
 [env]
 _.path = [
@@ -110,7 +115,6 @@ NSGlobalDomain = { NSWindowShouldDragOnGesture = "YES", AppleShowAllExtensions =
 "com.apple.desktopservices" = { DSDontWriteNetworkStores = true, DSDontWriteUSBStores = true }
 "com.apple.TimeMachine" = { DoNotOfferNewDisksForBackup = true }
 "com.apple.screencapture" = { name = "screen", location = "~/Pictures/Screenshots" }
-"org.hammerspoon.Hammerspoon" = { MJConfigFile = "~/.config/hammerspoon/init.lua" }
 # disable universal clipboard between iCloud devices while keeping Handoff on
 # (requires full disk access for the terminal app)
 "com.apple.coreservices.useractivityd" = { ClipboardSharingEnabled = 0 }
