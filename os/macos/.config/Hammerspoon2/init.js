@@ -62,6 +62,33 @@ hs.application.on('didLaunch', (app) => {
     })
 })
 
+const caffeine = hs.menubar.create(false)
+
+function caffeineIcon(awake) {
+    const icon = HSImage.fromPath(`${hs.appinfo.configDir}/icons/caffeine-${awake ? 'on' : 'off'}.tiff`)
+    if (!icon) {
+        return HSImage.fromSymbol(awake ? 'cup.and.saucer.fill' : 'cup.and.saucer')
+    }
+    icon.template = true
+    return icon
+}
+
+function renderCaffeine() {
+    const awake = hs.power.isSleepPrevented('display')
+    caffeine.setIcon(caffeineIcon(awake))
+    caffeine.setTooltip(awake ? 'Keeping awake' : 'Sleep allowed')
+}
+
+caffeine.setClickCallback(() => {
+    if (hs.power.isSleepPrevented('display')) {
+        hs.power.allowSleep('display')
+    } else {
+        hs.power.preventSleep('display')
+    }
+    renderCaffeine()
+})
+renderCaffeine()
+
 hs.hotkey.bind(
     ['alt', 'cmd'],
     'm',
