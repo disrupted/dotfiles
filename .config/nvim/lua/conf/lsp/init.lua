@@ -320,6 +320,7 @@ vim.lsp.enable({
     'mise',
     'nickel_ls',
     'nushell',
+    'pgls',
     'pkl_ls',
     'pyrefly',
     'pyright',
