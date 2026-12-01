@@ -178,5 +178,41 @@ return {
         }
         local edgy = require('edgy') --[[@as Edgy]]
         edgy.setup(opts)
+
+        -- edgy hardcodes left/right as the outermost edgebars; make bottom/top span the full width instead
+        local Config = require('edgy.config')
+        local Layout = require('edgy.layout')
+        local foreach = Layout.foreach
+        Layout.foreach = function(pos, fn)
+            if vim.deep_equal(pos, { 'bottom', 'top', 'left', 'right' }) then
+                pos = { 'left', 'right', 'top', 'bottom' }
+            end
+            return foreach(pos, fn)
+        end
+        Layout.needs_layout = function()
+            local done = {}
+            for _, pos in ipairs({ 'bottom', 'top', 'left', 'right' }) do
+                local edgebar = Config.layout[pos]
+                if edgebar and edgebar.dirty then
+                    return true
+                end
+                if edgebar and #edgebar.wins > 0 then
+                    local needed = vim.tbl_map(function(w)
+                        return w.win
+                    end, edgebar.wins)
+                    local found = vim.tbl_filter(function(w)
+                        return not vim.tbl_contains(done, w)
+                    end, Layout.get(pos))
+                    vim.list_extend(done, needed)
+                    if
+                        not vim.deep_equal(needed, found)
+                        or not Layout.check_size(pos, found)
+                    then
+                        return true
+                    end
+                end
+            end
+            return false
+        end
     end,
 }
