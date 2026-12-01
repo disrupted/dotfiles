@@ -36,6 +36,7 @@ typst = "latest"
 skim = "latest"
 "cargo:somo" = "latest"
 docker-cli = "latest"
+postgres = "latest"
 # docker only discovers CLI plugins named docker-<name> in fixed dirs, not on PATH
 docker-compose = { version = "latest", depends = ["docker-cli"], postinstall = { run = "mkdir -p ~/.docker/cli-plugins && ln -sf \"$MISE_TOOL_INSTALL_PATH/docker-compose\" ~/.docker/cli-plugins/docker-compose", when = "always" } }
 "aqua:docker/buildx" = { version = "latest", depends = ["docker-cli"], postinstall = { run = "mkdir -p ~/.docker/cli-plugins && ln -sf \"$MISE_TOOL_INSTALL_PATH/docker-cli-plugin-docker-buildx\" ~/.docker/cli-plugins/docker-buildx", when = "always" } }
@@ -52,6 +53,7 @@ expert = "latest"
 helm-ls = "latest"
 terraform-ls = "latest"
 tombi = "latest"
+"github:supabase-community/postgres-language-server" = "latest"
 "github:ribru17/ts_query_ls" = "latest"
 "github:vale-cli/vale-ls" = "latest"
 "github:stubbedev/shell-lsp" = "latest"
