@@ -82,6 +82,11 @@ return {
                         listchars = 'extends: ',
                     },
                 } --[[@as Edgy.View.Opts]],
+                {
+                    ft = 'sqmeow-drawer',
+                    title = 'Database',
+                    wo = { winbar = false },
+                } --[[@as Edgy.View.Opts]],
             },
             right = {
                 {
@@ -154,6 +159,12 @@ return {
                     end,
                     title = 'Output',
                     size = { height = 20 },
+                } --[[@as Edgy.View.Opts]],
+                {
+                    ft = 'sqmeow-result',
+                    title = 'Result',
+                    size = { height = 16 },
+                    wo = { winbar = false },
                 } --[[@as Edgy.View.Opts]],
                 {
                     ft = 'codediff-history',

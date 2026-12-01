@@ -111,6 +111,9 @@ return {
                     if git_source_enabled() then
                         table.insert(sources, 'git')
                     end
+                    if vim.bo.filetype == 'sql' then
+                        table.insert(sources, 'sqmeow')
+                    end
                     return sources
                 end,
                 providers = {
@@ -213,6 +216,11 @@ return {
                     buffer = {
                         min_keyword_length = 3,
                         -- timeout_ms = 5000,
+                    },
+                    sqmeow = {
+                        name = 'Sqmeow',
+                        module = 'sqmeow.completion.blink',
+                        score_offset = 4,
                     },
                     conventional_commits = {
                         score_offset = 11,

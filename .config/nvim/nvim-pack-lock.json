@@ -250,6 +250,11 @@
       "rev": "8277ac8f604b2df0387c2275a1cbed04db8fc910",
       "src": "https://github.com/disrupted/snacks.nvim"
     },
+    "sqmeow.nvim": {
+      "rev": "cdfeb6dd6c2f7bbddebf934e5997914049c9aecf",
+      "src": "https://github.com/2giosangmitom/sqmeow.nvim",
+      "version": ">=0.0.0"
+    },
     "tabout.nvim": {
       "rev": "9a3499480a8e53dcaa665e2836f287e3b7764009",
       "src": "https://github.com/abecodes/tabout.nvim"

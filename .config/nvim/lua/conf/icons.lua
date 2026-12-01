@@ -6,6 +6,7 @@ return {
         Snippets = '󰐱', -- 󰩫  󱡄 󰐱
         Buffer = '󰈙',
         Path = '󰉋',
+        Sqmeow = '󰆼',
         cmdline = '',
     }, {
         __index = function()
