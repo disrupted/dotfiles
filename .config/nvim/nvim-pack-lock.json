@@ -51,7 +51,7 @@
       "src": "https://github.com/sindrets/diffview.nvim"
     },
     "dropbar.nvim": {
-      "rev": "75df03973f3a06a85300bc8ca1f9f68e935cb78e",
+      "rev": "3b82a6fe9a3b600c7f897df90a562ff44f58f4f5",
       "src": "https://github.com/Bekaboo/dropbar.nvim"
     },
     "edgy.nvim": {
@@ -168,7 +168,7 @@
       "src": "https://github.com/LiadOz/nvim-dap-repl-highlights"
     },
     "nvim-dap-view": {
-      "rev": "1c3b9cc295303fc173f24d442739a8557e23e987",
+      "rev": "c11c375370e8e4da8baa23ec58d8f3a6bc0dce0a",
       "src": "https://github.com/igorlfs/nvim-dap-view"
     },
     "nvim-dap-virtual-text": {
@@ -188,7 +188,7 @@
       "src": "https://github.com/kylechui/nvim-surround"
     },
     "nvim-treesitter": {
-      "rev": "52773f0d13a0c11d0c3ef33c14ab6ecc1c17148b",
+      "rev": "ff9ed1238a7ddc18bdce65b5ef94e62b441fb5f1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -239,7 +239,7 @@
       "src": "https://github.com/ian-howell/ripple.nvim"
     },
     "rustaceanvim": {
-      "rev": "d2d04c81c36e2a7005f7794eea02a613dec575e8",
+      "rev": "280c3eceb0c37987fa72bbc3aa74665839480a6b",
       "src": "https://github.com/mrcjkb/rustaceanvim"
     },
     "scope.nvim": {
@@ -251,9 +251,8 @@
       "src": "https://github.com/disrupted/snacks.nvim"
     },
     "sqmeow.nvim": {
-      "rev": "cdfeb6dd6c2f7bbddebf934e5997914049c9aecf",
-      "src": "https://github.com/2giosangmitom/sqmeow.nvim",
-      "version": ">=0.0.0"
+      "rev": "34024fbe7bc6871b66ae19cd839f7629ffef867d",
+      "src": "https://github.com/2giosangmitom/sqmeow.nvim"
     },
     "tabout.nvim": {
       "rev": "9a3499480a8e53dcaa665e2836f287e3b7764009",
@@ -277,7 +276,7 @@
       "src": "https://github.com/bezhermoso/tree-sitter-ghostty"
     },
     "treewalker.nvim": {
-      "rev": "9478b86c315d90a24154465c3fa8c6a3596f9d42",
+      "rev": "ed8c5ec9a8bb04f761b41cf4a88ac6606d5153cc",
       "src": "https://github.com/aaronik/treewalker.nvim"
     },
     "trouble.nvim": {
