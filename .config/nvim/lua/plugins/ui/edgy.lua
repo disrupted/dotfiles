@@ -75,6 +75,13 @@ return {
                     },
                 } --[[@as Edgy.View.Opts]],
                 {
+                    ft = 'atlas-ui.diff-files',
+                    title = 'Explorer',
+                    wo = {
+                        winfixbuf = true,
+                    },
+                } --[[@as Edgy.View.Opts]],
+                {
                     ft = 'codediff-explorer',
                     title = 'CodeDiff Explorer',
                     wo = {
