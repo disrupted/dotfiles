@@ -10,8 +10,14 @@ suites = "/"
 key = "https://apt.fury.io/nushell/gpg.key"
 fingerprint = "F793 9B75 0FA1 7898 32D6 7A80 9E75 5FC3 65BF 00D5"
 
+[bootstrap.apt.sources.tailscale]
+uris = "https://pkgs.tailscale.com/stable/debian"
+key = "https://pkgs.tailscale.com/stable/debian/trixie.gpg"
+fingerprint = "2596 A99E AAB3 3821 893C 0A79 458C A832 957F 5868"
+
 [bootstrap.packages]
 "apt:nushell" = "latest"
+"apt:tailscale" = "latest"
 
 [bootstrap.user]
 login_shell = "/usr/bin/nu"
