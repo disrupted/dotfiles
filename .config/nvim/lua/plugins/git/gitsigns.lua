@@ -93,10 +93,10 @@ return {
             },
             trouble = false,
             on_attach = function(bufnr)
-                local function map(mode, l, r, opts)
-                    opts = opts or {}
-                    opts.buffer = bufnr
-                    vim.keymap.set(mode, l, r, opts)
+                local function map(mode, l, r, map_opts)
+                    map_opts = map_opts or {}
+                    map_opts.buffer = bufnr
+                    vim.keymap.set(mode, l, r, map_opts)
                 end
 
                 local gs = package.loaded.gitsigns

@@ -1,7 +1,5 @@
 local M = {}
 
-local system = require('conf.async').system
-
 ---@type any, any, any
 local n, renderer, signal
 
