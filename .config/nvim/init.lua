@@ -161,6 +161,7 @@ vim.api.nvim_create_autocmd('CmdlineEnter', {
 })
 
 vim.api.nvim_create_autocmd('QuitPre', {
+    nested = true,
     callback = function()
         local invalid_wins = {}
         local wins = vim.api.nvim_list_wins()
@@ -542,6 +543,14 @@ vim.keymap.set('', 'Q', '<Nop>') -- disable
 vim.keymap.set('n', 'x', '"_x') -- delete char without yank
 vim.keymap.set('x', 'x', '"_x') -- delete visual selection without yank
 vim.keymap.set('n', '<C-S-z>', '<Nop>') -- disable suspend
+
+vim.keymap.set('n', '<Leader>:', '<Cmd>exmode<CR>', { desc = 'Ex mode REPL' })
+vim.api.nvim_create_autocmd('CmdwinEnter', {
+    callback = function(ev)
+        vim.keymap.set('n', 'q', '<Cmd>quit<CR>', { buf = ev.buf, nowait = true })
+    end,
+    desc = 'Close cmdwin with q',
+})
 
 -- paste and adjust indentation
 -- vim.keymap.set('n', 'p', ']p')
