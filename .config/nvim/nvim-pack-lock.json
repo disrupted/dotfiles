@@ -58,14 +58,6 @@
       "rev": "8bfd2808994a988c975694122f68624b8a219f5f",
       "src": "https://github.com/folke/edgy.nvim"
     },
-    "fff": {
-      "rev": "eb584015bb6bb77a3f93e84520a8e47379ab8435",
-      "src": "https://github.com/dmtrKovalenko/fff"
-    },
-    "fff-snacks.nvim": {
-      "rev": "f3a69c69654dc2530a5ab7c1581fa6bdadaf46db",
-      "src": "https://github.com/madmaxieee/fff-snacks.nvim"
-    },
     "frizbee.nvim": {
       "rev": "3a33ecf1f2178f21f9f6ff1359d30861f506ff88",
       "src": "https://github.com/disrupted/frizbee.nvim"

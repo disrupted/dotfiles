@@ -749,15 +749,9 @@ return {
                         },
                     },
                     dirs = {
-                        finder = function(fopts, ctx)
-                            local finder = require('conf.snacks.finder')
-                            return vim.g.git_repo and finder.git_dirs(fopts, ctx)
-                                or finder.fd_dirs(fopts, ctx)
-                        end,
+                        finder = require('conf.snacks.finder').fd_dirs,
                         format = 'file',
                         show_empty = true,
-                        hidden = false,
-                        ignored = false,
                         follow = false,
                         supports_live = true,
                     },
