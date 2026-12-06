@@ -163,13 +163,6 @@ return {
                         fullscreen = false,
                     },
                     jump = { close = false },
-                    include = {
-                        '.github',
-                        '.gitlab-ci.yml',
-                        '.env*',
-                        '.agents',
-                        '.agents/plans',
-                    },
                     -- on_close = function(_)
                     --     if require('dapui.windows').layouts[1]:is_open() then
                     --         require('dapui').open { reset = true }
@@ -728,6 +721,9 @@ return {
                         --     layout = { backdrop = false, relative = 'win' },
                         -- },
                         jump = { close = true },
+                        hidden = true,
+                        ignored = true,
+                        exclude = { '.git' },
                         win = {
                             input = {
                                 keys = {
