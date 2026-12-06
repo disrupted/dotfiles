@@ -107,6 +107,9 @@ checksum_expr = '"sha256:" + filter(fromJSON(body).artifacts, { #.filename == fi
 # Rex terminals set BROWSER=rex-open; the packages ship it as a symlink, the archive doesn't
 postinstall = 'ln -sf rex "$MISE_TOOL_INSTALL_PATH/rex-open"'
 
+[env]
+RIPGREP_CONFIG_PATH = "{{env.HOME}}/.config/ripgrep/config"
+
 [settings]
 experimental = true
 task.run_auto_install = false
