@@ -34,7 +34,7 @@ end
 ---@param root string
 ---@return string[]
 local function cmd(root)
-    return { 'mise', '-C', root, 'config', 'get', 'monorepo.config_roots' }
+    return { 'mise', '-C', root, 'config', 'get', '-f', root, 'monorepo.config_roots' }
 end
 
 ---@param root string workspace root
