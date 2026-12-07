@@ -14,6 +14,7 @@ end
 maki.setup({
 	always_yolo = true,
 	always_thinking = true,
+	thinking_display = "updates",
 	ui = {
 		splash_animation = false,
 		flash_duration_ms = 5000,
