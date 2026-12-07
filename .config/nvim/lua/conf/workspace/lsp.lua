@@ -11,16 +11,16 @@ local project = require('conf.project')
 ---@param root string
 ---@return integer? client_id
 local function start(config, root)
-    for _, client in ipairs(vim.lsp.get_clients({ name = config.name })) do
+    for _, client in ipairs(vim.lsp.get_clients({ name = config.name, _uninitialized = true })) do
         if client.root_dir == root and not client:is_stopped() then
             return client.id
         end
     end
     config = vim.deepcopy(config)
     config.root_dir = root
-    Snacks.notify.info(
+    Snacks.notify(
         ('Starting %s [%s]'):format(config.name, vim.fn.fnamemodify(root, ':~')),
-        { title = 'LSP' }
+        { title = 'LSP', level = vim.log.levels.DEBUG }
     )
     return vim.lsp.start(config, { attach = false })
 end
