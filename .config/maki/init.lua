@@ -14,7 +14,6 @@ end
 maki.setup({
 	always_yolo = true,
 	always_thinking = true,
-	thinking_display = "updates",
 	ui = {
 		splash_animation = false,
 		flash_duration_ms = 5000,
@@ -48,6 +47,7 @@ maki.setup({
 	},
 	agent = {
 		rtk = false,
+		thinking_display = "updates",
 	},
 	plugins = {
 		bash = { enabled = false, timeout_secs = 120 },
