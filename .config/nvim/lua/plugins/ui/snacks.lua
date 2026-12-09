@@ -944,6 +944,18 @@ return {
                                 mode = { 'i', 'n' },
                                 desc = 'Close',
                             },
+                            ['<M-BS>'] = {
+                                '<c-s-w>',
+                                mode = 'i',
+                                expr = true,
+                                desc = 'Delete word',
+                            },
+                            ['<C-u>'] = {
+                                '<c-u>',
+                                mode = 'i',
+                                expr = true,
+                                desc = 'Delete to start',
+                            },
                         },
                     },
                     preview = { minimal = true },
