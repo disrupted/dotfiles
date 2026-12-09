@@ -1,6 +1,8 @@
 [tools]
 "github:lgalabru/axel" = "latest"
 "github:qu8n/mddog" = "latest"
+"github:sindresorhus/macos-trash" = "latest"
+cmake = "latest"
 
 [bootstrap.packages]
 # login shell: needs a real binary at a fixed path (/opt/homebrew/bin/nu).
@@ -14,36 +16,33 @@
 "brew:bzip2" = "latest"
 "brew:zlib" = "latest"
 "brew:llvm" = "latest"
-"brew:cmake" = "latest"
 "brew:automake" = "latest"
 "brew:pkgconf" = "latest"
 "brew:htop" = "latest"
 "brew:prettyping" = "latest"
-"brew:macos-trash" = "latest"
 "brew:duti" = "latest"
 
-"brew-cask:sf-symbols" = "latest"
-"brew-cask:1password" = "latest"
-# "brew-cask:affinity" = "latest"
+"macos-app:1password" = { cask = "1password" }
+"macos-app:coconutbattery" = { cask = "coconutbattery" }
+"macos-app:home-assistant" = { cask = "home-assistant" }
+"macos-app:mimestream" = { cask = "mimestream" }
+"macos-app:plexamp" = { cask = "plexamp" }
+"macos-app:rapidapi" = { cask = "rapidapi" }
+"macos-app:slack" = { cask = "slack" }
+"macos-app:thingsmacsandboxhelper" = { cask = "thingsmacsandboxhelper" }
+"macos-app:yaak" = { cask = "yaak" }
+
+# casks that macos-app rejects: they ship CLI binaries, pkg installers or fonts
 "brew-cask:betterdisplay" = "latest"
-"brew-cask:coconutbattery" = "latest"
-"brew-cask:deskpad" = "latest"
 "brew-cask:font-meslo-lg-nerd-font" = "latest"
-"brew-cask:home-assistant" = "latest"
 "brew-cask:iina" = "latest"
-# "brew-cask:keka" = "latest"
-"brew-cask:mimestream" = "latest"
-"brew-cask:pearcleaner" = "latest"
-# "brew-cask:pictogram" = "latest"
-"brew-cask:plexamp" = "latest"
 "brew-cask:proxyman" = "latest"
-"brew-cask:rapidapi" = "latest"
-"brew-cask:slack" = "latest"
-"brew-cask:thingsmacsandboxhelper" = "latest"
+"brew-cask:sf-symbols" = "latest"
+"brew-cask:tailscale-app" = "latest"
 "brew-cask:timemachineeditor" = "latest"
-"brew-cask:yaak" = "latest"
-"brew-cask:zen" = "latest"
-"brew-cask:tailscale" = "latest"
+# "brew-cask:affinity" = "latest"
+# "brew-cask:keka" = "latest"
+# "brew-cask:pictogram" = "latest"
 
 [bootstrap.packages."macos-app:hammerspoon2"]
 version = "1.0.0-beta.4"
