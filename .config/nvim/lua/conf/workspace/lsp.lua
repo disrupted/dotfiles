@@ -130,7 +130,7 @@ end
 ---@type table<string, fun(dir: string, done: fun(client_ids: integer[]))>
 local starters = {
     python = function(dir, done)
-        start_first({ 'ty', 'pyrefly', 'basedpyright', 'pyright' }, dir, function(id)
+        start_first({ 'ty', 'pyrefly' }, dir, function(id)
             done({ id })
         end)
     end,

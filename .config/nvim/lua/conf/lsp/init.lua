@@ -305,7 +305,6 @@ vim.lsp.config('*', {
 vim.lsp.enable({
     'angular_ls',
     'astro',
-    'basedpyright',
     'css_ls',
     -- 'demo_ls',
     'docker_compose_ls',
@@ -323,7 +322,6 @@ vim.lsp.enable({
     'pgls',
     'pkl_ls',
     'pyrefly',
-    'pyright',
     'ruff',
     'shell_ls',
     'sourcekit',
