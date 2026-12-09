@@ -135,8 +135,6 @@
     "fnox_anthropic": { "command": ["fnox", "get", "ANTHROPIC_API_KEY"], "timeout_secs": 60, "cache_ttl_secs": 3600 },
     "fnox_openai": { "command": ["fnox", "get", "OPENAI_API_KEY"], "timeout_secs": 60, "cache_ttl_secs": 3600 },
     "fnox_gemini": { "command": ["fnox", "get", "GEMINI_API_KEY"], "timeout_secs": 60, "cache_ttl_secs": 3600 },
-    "fnox_opencode": { "command": ["fnox", "get", "OPENCODE_API_KEY"], "timeout_secs": 60, "cache_ttl_secs": 3600 },
-    "fnox_context7": { "command": ["fnox", "get", "CONTEXT7_API_KEY"], "timeout_secs": 60, "cache_ttl_secs": 3600 },
     // GitHub App token instead of the PAT, so agent actions show "via disrupted-agent"
     // below fnox's 5 min reuse margin, so the cache never serves an expired token
     // -c: captures run in the launch dir, where ~/fnox.toml isn't always found
@@ -188,21 +186,6 @@
         "inject_header": "x-goog-api-key",
         "credential_format": "{}",
       },
-      "opencode": {
-        "upstream": "https://opencode.ai",
-        "credential_key": "cmd://fnox_opencode",
-        "env_var": "OPENCODE_API_KEY",
-        "inject_header": "Authorization",
-        "credential_format": "Bearer {}",
-      },
-      // MCP server, configured with `Authorization: Bearer ${CONTEXT7_API_KEY}`
-      "context7": {
-        "upstream": "https://mcp.context7.com",
-        "credential_key": "cmd://fnox_context7",
-        "env_var": "CONTEXT7_API_KEY",
-        "inject_header": "Authorization",
-        "credential_format": "Bearer {}",
-      },
       "github": {
         "upstream": "https://api.github.com",
         "credential_key": "cmd://fnox_github",
@@ -245,7 +228,7 @@
     // Network is open apart from the proxy routes. For an allowlist ("developer" = LLM APIs,
     // package registries, GitHub, GitLab.com, docs), uncomment:
     // "network_profile": "developer",
-    // "allow_domain": ["mcp.context7.com", "openrouter.ai", "opencode.ai"],
+    // "allow_domain": ["openrouter.ai"],
   },
   "rollback": {
     "exclude_patterns": ["node_modules", ".venv", "__pycache__", "target", ".nx", "dist"],

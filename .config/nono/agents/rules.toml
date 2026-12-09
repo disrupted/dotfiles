@@ -28,11 +28,3 @@ credentials = ["openai"]
 [[rule]]
 secret = "GEMINI_API_KEY"
 credentials = ["gemini"]
-
-[[rule]]
-secret = "CONTEXT7_API_KEY"
-credentials = ["context7"]
-
-[[rule]]
-secret = "OPENCODE_API_KEY"
-credentials = ["opencode"]
