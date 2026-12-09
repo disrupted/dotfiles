@@ -1,0 +1,38 @@
+# Launch-dependent nono flags, applied by mod.nu. A rule applies when all its conditions hold:
+#   launched_in  launch dir is one of these dirs under $HOME, or inside one
+#   secret       fnox can resolve this secret in the launch dir
+# rules.<name>.toml files next to this one add machine-specific rules, e.g. from dotfiles-private.
+
+# dotfiles mode. ~/.local itself can't be granted: it contains nono's state dir.
+[[rule]]
+launched_in = [".config", ".dotfiles", "dev", ".local"]
+allow = ["~/.config", "~/.dotfiles", "~/dev", "~/.local/share/nvim"]
+
+[[rule]]
+launched_in = ["work"]
+allow = ["~/work"]
+
+# Their capture reads ~/fnox.toml explicitly, so they work from any launch dir. nono also needs at
+# least one route, or it refuses to start with the proxy CA settings.
+[[rule]]
+credentials = ["github", "github_git"]
+
+[[rule]]
+secret = "ANTHROPIC_API_KEY"
+credentials = ["anthropic"]
+
+[[rule]]
+secret = "OPENAI_API_KEY"
+credentials = ["openai"]
+
+[[rule]]
+secret = "GEMINI_API_KEY"
+credentials = ["gemini"]
+
+[[rule]]
+secret = "CONTEXT7_API_KEY"
+credentials = ["context7"]
+
+[[rule]]
+secret = "OPENCODE_API_KEY"
+credentials = ["opencode"]

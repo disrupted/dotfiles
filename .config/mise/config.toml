@@ -175,11 +175,7 @@ run = "rm -rf ~/.local/share/mise-agent ~/.cache/mise-agent"
 
 [tasks."agent:smoke-test"]
 description = "Run agent workflows in the nono sandbox to catch regressions after updates"
-usage = '''
-flag "--network" help="Also check the credential proxy (gh, git over HTTPS)"
-arg "[agent]..." help="Agents to test, default all launchers"
-'''
-run = "~/.config/nono/bin/smoke-test.sh ${usage_network:+--network} ${usage_agent:-}"
+run = "nu ~/.config/nono/agents/smoke-test.nu"
 
 # ~/.dotfiles mirrors $HOME; committed files are symlinked into place.
 # OS-specific files: os/<os>/ (config.<os>.toml). Work files: config.work.toml.

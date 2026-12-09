@@ -103,7 +103,7 @@
     "(allow mach-lookup (global-name \"com.apple.SecurityServer\"))",
     // Agents must not loosen their own sandbox, e.g. to get past a denial. profile-drafts stays
     // writable. Needed because ~/.config is writable in dotfiles mode.
-    "(deny file-write* (regex #\"/\\.config/nono/(bin|profiles)(/|$)\"))",
+    "(deny file-write* (regex #\"/\\.config/nono/(agents|profiles)(/|$)\"))",
   ],
   "environment": {
     // nono passes the environment through, so project secrets the fnox hook exports reach the

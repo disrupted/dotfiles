@@ -65,7 +65,7 @@ use ~/.config/nushell/modules/user.nu *
 use ~/.config/nushell/modules/forgit.nu *
 use ~/.config/nushell/modules/agent.nu *
 use ($nu.cache-dir | path join "mise-activate.nu") # generated in env.nu
-use ~/.config/nushell/modules/nono-agents.nu *
+use ~/.config/nono/agents [maki]
 use std/config *
 
 # Pure-style minimal color config
