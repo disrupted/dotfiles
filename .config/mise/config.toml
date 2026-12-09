@@ -77,13 +77,13 @@ superhtml = "latest"
 # TODO: switch to `github:apple/pkl-lsp` once a release ships the native executable
 "http:pkl-lsp" = { version = "0.8.0-native", format = "zip", bin_path = "build/executable", rename_exe = "pkl-lsp", platforms = { macos-arm64 = { url = "https://api.github.com/repos/apple/pkl-lsp/actions/artifacts/11506096249/zip" }, linux-x64 = { url = "https://api.github.com/repos/apple/pkl-lsp/actions/artifacts/11506251195/zip" }, linux-arm64 = { url = "https://api.github.com/repos/apple/pkl-lsp/actions/artifacts/11506216550/zip" } } }
 "pypi:debugpy" = "latest"
-"npm:@astrojs/language-server" = { version = "latest", postinstall = { run = "$HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.sh", when = "always" } }
-"npm:@actions/languageserver" = { version = "latest", postinstall = { run = "$HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.sh", when = "always" } }
+"npm:@astrojs/language-server" = { version = "latest", postinstall = { run = "nu $HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.nu", when = "always" } }
+"npm:@actions/languageserver" = { version = "latest", postinstall = { run = "nu $HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.nu", when = "always" } }
 "npm:svelte-language-server" = { version = "latest", trust_policy_excludes = [
   "svelte@4.2.20",
-], postinstall = { run = "$HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.sh", when = "always" } }
-"npm:@tailwindcss/language-server" = { version = "latest", postinstall = { run = "$HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.sh", when = "always" } }
-"npm:yaml-language-server" = { version = "latest", postinstall = { run = "$HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.sh", when = "always" } }
+], postinstall = { run = "nu $HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.nu", when = "always" } }
+"npm:@tailwindcss/language-server" = { version = "latest", postinstall = { run = "nu $HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.nu", when = "always" } }
+"npm:yaml-language-server" = { version = "latest", postinstall = { run = "nu $HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.nu", when = "always" } }
 "npm:typescript-svelte-plugin" = "latest"  # library plugin, no bin/ -> no runtime to patch
 "aqua:ewhauser/shuck" = "latest"
 worktrunk = { version = "latest", workflow = "release.yaml" }
