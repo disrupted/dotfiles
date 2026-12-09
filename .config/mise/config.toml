@@ -104,7 +104,7 @@ version = "latest"
 url = "https://blob.superlogical.com/download/rex/stable/latest/rex-{{ os(macos='darwin') }}-{{ arch(x64='amd64') }}.zip"
 version_list_url = "https://blob.superlogical.com/api/releases/rex/stable"
 version_json_path = ".version"
-version_date_expr = '[[fromJSON(body).version, fromJSON(body).createdAt]]'
+version_date_expr = "[[fromJSON(body).version, fromJSON(body).createdAt]]"
 checksum_url = "https://blob.superlogical.com/api/releases/rex/stable"
 checksum_expr = '"sha256:" + filter(fromJSON(body).artifacts, { #.filename == filename })[0].sha256'
 # Rex terminals set BROWSER=rex-open; the packages ship it as a symlink, the archive doesn't

@@ -65,6 +65,11 @@ use ~/.config/nushell/modules/user.nu *
 use ~/.config/nushell/modules/forgit.nu *
 use ~/.config/nushell/modules/agent.nu *
 use ($nu.cache-dir | path join "mise-activate.nu") # generated in env.nu
+# local dev builds; mise keeps dirs added after activation ahead of its tools
+do --env {
+  let dev_bin = $nu.home-dir | path join dev bin
+  if ($dev_bin | path exists) { $env.PATH = ($env.PATH | prepend $dev_bin) }
+}
 use ~/.config/nono/agents [maki]
 use std/config *
 
