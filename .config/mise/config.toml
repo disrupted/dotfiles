@@ -60,6 +60,11 @@ tombi = "latest"
 "github:supabase-community/postgres-language-server" = "latest"
 "github:ribru17/ts_query_ls" = "latest"
 "github:vale-cli/vale-ls" = "latest"
+superhtml = "latest"
+"github:docker/docker-language-server" = "latest"
+"github:csskit/csskit" = "latest"
+# TODO: back to github:libkakashi/light-json-lsp once a release fixes the https schema fetch panic
+"cargo:https://github.com/disrupted/light-json-lsp" = "branch:fix/native-tls"
 "github:stubbedev/shell-lsp" = "latest"
 "cargo:emmylua_check" = "0.25.1"
 "cargo:emmylua_formatter" = "0.25.1"
@@ -73,8 +78,6 @@ tombi = "latest"
 "http:pkl-lsp" = { version = "0.8.0-native", format = "zip", bin_path = "build/executable", rename_exe = "pkl-lsp", platforms = { macos-arm64 = { url = "https://api.github.com/repos/apple/pkl-lsp/actions/artifacts/11506096249/zip" }, linux-x64 = { url = "https://api.github.com/repos/apple/pkl-lsp/actions/artifacts/11506251195/zip" }, linux-arm64 = { url = "https://api.github.com/repos/apple/pkl-lsp/actions/artifacts/11506216550/zip" } } }
 "pypi:debugpy" = "latest"
 "npm:@astrojs/language-server" = { version = "latest", postinstall = { run = "$HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.sh", when = "always" } }
-"npm:vscode-langservers-extracted" = { version = "latest", postinstall = { run = "$HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.sh", when = "always" } }
-"npm:@microsoft/compose-language-service" = { version = "latest", postinstall = { run = "$HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.sh", when = "always" } }
 "npm:@actions/languageserver" = { version = "latest", postinstall = { run = "$HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.sh", when = "always" } }
 "npm:svelte-language-server" = { version = "latest", trust_policy_excludes = [
   "svelte@4.2.20",

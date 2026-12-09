@@ -12,8 +12,11 @@ vim.filetype.add({
         ['.env'] = 'ini',
         ['.envrc'] = 'sh',
         ['Chart.lock'] = 'yaml',
+        ['compose.yaml'] = 'yaml.docker-compose',
+        ['compose.yml'] = 'yaml.docker-compose',
         ['docker-compose.yaml'] = 'yaml.docker-compose',
         ['docker-compose.yml'] = 'yaml.docker-compose',
+        ['docker-bake.hcl'] = 'hcl.docker-bake',
     },
     pattern = {
         ['mise%.?%a*%.toml'] = 'toml.mise', -- mise.toml, mise.<env>.toml
