@@ -22,7 +22,6 @@
 "brew:macos-trash" = "latest"
 "brew:duti" = "latest"
 
-"brew-cask:ghostty" = "latest"
 "brew-cask:sf-symbols" = "latest"
 "brew-cask:1password" = "latest"
 # "brew-cask:affinity" = "latest"
