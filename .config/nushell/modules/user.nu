@@ -61,7 +61,7 @@ export def --env mkcd [path: path] {
 export alias v = nvim
 export alias y = yazi
 export alias c = clear
-export alias fd = ^fd --hidden --no-ignore-vcs
+export alias fd = ^fd --hidden
 export def l [path: path = "."] { ls $path | sort-by modified -r | sort-by type | table --index false }
 
 export def ports [--all] {

@@ -241,7 +241,7 @@ $env.config.keybindings ++= [
     mode: [emacs]
     event: {
       send: ExecuteHostCommand
-      cmd: "commandline edit --insert (fd --type f --hidden --no-ignore-vcs --follow | ^sk --preview 'bat --color=always --style=header-filename {}' --preview-window=right:60%:wrap)"
+      cmd: "commandline edit --insert (fd --type f --hidden --follow | ^sk --preview 'bat --color=always --style=header-filename {}' --preview-window=right:60%:wrap)"
     }
   }
   # directory picker (Alt+C, like zsh)

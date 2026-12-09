@@ -26,8 +26,6 @@ local function smart_source(dirs)
         source = 'smart',
         multi = { 'buffers', 'recent', 'files' },
         hidden = true,
-        -- ~/.ignore decides what to skip, so gitignored local files show up
-        args = { '--no-ignore-vcs' },
         -- filter.paths only narrows buffers and recent, fd needs the dirs
         dirs = dirs,
         matcher = { sort_empty = true },

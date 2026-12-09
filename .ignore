@@ -1,40 +1,8 @@
-# Searches below ~ run with --no-ignore-vcs, so this list alone decides what
-# they skip and gitignored local files (mise.local.toml, .env) stay findable.
+# Read by fd, ripgrep and maki below ~. Git ignore rules still apply, these
+# exceptions keep personal local files findable.
 .git
-
-node_modules/
-.svelte-kit/
-.wrangler/
-.next/
-.turbo/
-dev-dist/
-
-.venv/
-__pycache__/
-*.egg-info/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.tox/
-htmlcov/
-
-target/
-build/
-.deps/
-
-.tests/
-.nvim/
-
-xcuserdata/
-.swiftpm/
-.idea/
-.terraform/
-.gradle/
-
-.DS_Store
-*.py[cod]
-*.o
-*.so
-*.dylib
-*.tmp
-tags
+!*.local.*
+!.env*
+!scratch_*
+!.worktreeinclude
+!**/.agents/plans/

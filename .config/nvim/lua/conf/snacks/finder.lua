@@ -13,7 +13,6 @@ M.fd_dirs = function(opts, ctx)
                 '--color',
                 'never',
                 '--hidden',
-                '--no-ignore-vcs',
                 '-E',
                 '.git',
             },
