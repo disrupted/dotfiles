@@ -2,7 +2,11 @@
 
 local WORK = maki.uv.os_getenv("WORK")
 
-if not WORK then
+if WORK then
+	maki.pack.add({
+		{ src = "https://github.com/disrupted/maki-claude-agent", version = "stable" },
+	})
+else
 	maki.pack.add({
 		{
 			src = assert(maki.uv.os_getenv("HOME")) .. "/dev/maki-claude-code",
@@ -30,10 +34,10 @@ maki.setup({
 		},
 	},
 	provider = WORK and {
-		default_model = "anthropic/claude-opus-5-5",
+		default_model = "claude-agent/claude-opus-5-5",
 		allowed_models = {
-			"openai/gpt-6*-{luna,sol}",
-			"anthropic/claude-{haiku,sonnet,opus}-5-5",
+			"openai/gpt-6.1-sol",
+			"claude-agent/claude-{haiku,sonnet,opus,fable}-5-*",
 			"google/gemini-4-neon",
 		},
 		excluded_models = {
@@ -59,7 +63,7 @@ maki.setup({
 		edit = { edit_lines = true, insert_lines = false, multiedit = true },
 		view_image = { enabled = false },
 		memory = { enabled = false },
-		skill = { enabled = false },
+		skill = { enabled = true },
 		question = { enabled = true },
 		websearch = { enabled = false },
 	},
