@@ -331,6 +331,7 @@ vim.lsp.enable({
     'tinymist',
     'tombi',
     'tsc',
+    'tsrs',
     'ts_query_ls',
     'ty',
     'vale_ls',
