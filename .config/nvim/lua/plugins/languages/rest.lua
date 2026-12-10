@@ -7,7 +7,7 @@ return {
         local function set(buf)
             local function map(lhs, rhs, desc)
                 vim.keymap.set('n', lhs, rhs, {
-                    buffer = buf,
+                    buf = buf,
                     desc = desc,
                 })
             end

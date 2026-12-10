@@ -170,7 +170,7 @@ function JobstartNoFooterStrategy:_init_buffer()
             end)
         end
         for _, lhs in ipairs({ 'i', 'I', 'a', 'A', 'o', 'O' }) do
-            vim.keymap.set('n', lhs, open_input, { buffer = self.bufnr })
+            vim.keymap.set('n', lhs, open_input, { buf = self.bufnr })
         end
     end
 end

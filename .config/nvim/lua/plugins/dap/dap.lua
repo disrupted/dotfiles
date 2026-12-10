@@ -206,7 +206,7 @@ return {
             pattern = { 'dap-float', 'dap-repl' },
             callback = function(args)
                 vim.keymap.set('n', 'q', '<C-w>q', {
-                    buffer = args.buf,
+                    buf = args.buf,
                     silent = true,
                     desc = 'Close',
                 })

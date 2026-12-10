@@ -197,7 +197,7 @@ return {
                         then
                             require(base).toggle_detail()
                         end
-                    end, { buffer = args.buf, desc = 'Open details' })
+                    end, { buf = args.buf, desc = 'Open details' })
                 end)
             end,
         })

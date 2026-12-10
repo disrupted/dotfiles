@@ -66,7 +66,7 @@ return {
     root_dir = project.lsp_root_dir(root_markers, 'pyrefly'),
     on_attach = function(client, bufnr)
         vim.api.nvim_create_autocmd('LspTokenUpdate', {
-            buffer = bufnr,
+            buf = bufnr,
             callback = function(args)
                 if args.data.client_id ~= client.id then
                     return

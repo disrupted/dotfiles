@@ -1,5 +1,6 @@
 -- vim: foldmethod=marker
 vim.loader.enable()
+require('conf.deprecate')
 
 require('conf.ui.ui2')
 require('conf.filetype')
@@ -569,19 +570,19 @@ vim.keymap.set('n', 'gV', [['`[' . strpart(getregtype(), 0, 1) . '`]']], expr)
             'n',
             '<LocalLeader>1',
             ':diffget //1<CR>',
-            { buffer = args.buf, desc = 'Choose LOCAL' }
+            { buf = args.buf, desc = 'Choose LOCAL' }
         )
         vim.keymap.set(
             'n',
             '<LocalLeader>2',
             ':diffLocalLeaderget //2<CR>',
-            { buffer = args.buf, desc = 'Choose OURS' }
+            { buf = args.buf, desc = 'Choose OURS' }
         )
         vim.keymap.set(
             'n',
             '<LocalLeader>3',
             ':diffLocalLeaderget //3<CR>',
-            { buffer = args.buf, desc = 'Choose THEIRS' }
+            { buf = args.buf, desc = 'Choose THEIRS' }
         )
     end,
     desc = 'Configure vimdiff as mergetool',

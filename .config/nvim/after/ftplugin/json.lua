@@ -7,7 +7,7 @@ vim.keymap.set('n', 'o', function()
         return 'o'
     end
 end, {
-    buffer = true,
+    buf = 0,
     expr = true,
     desc = 'Open new line and insert trailing comma in previous line',
 })

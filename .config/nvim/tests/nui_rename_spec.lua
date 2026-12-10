@@ -74,7 +74,7 @@ describe('LSP rename (nui input)', function()
         vim.api.nvim_buf_set_name(bufnr, vim.fn.tempname() .. '.lua')
         vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, CONTENT)
         vim.api.nvim_win_set_buf(0, bufnr)
-        uri = vim.uri_from_bufnr(bufnr)
+        uri = vim.uri.from_buf(bufnr)
 
         client = {
             name = 'fake-ls',

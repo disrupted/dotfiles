@@ -23,7 +23,7 @@ return {
 
         local function set(buf)
             local function map(mode, lhs, rhs, desc)
-                vim.keymap.set(mode, lhs, rhs, { buffer = buf, desc = desc })
+                vim.keymap.set(mode, lhs, rhs, { buf = buf, desc = desc })
             end
 
             -- which-key group placeholder

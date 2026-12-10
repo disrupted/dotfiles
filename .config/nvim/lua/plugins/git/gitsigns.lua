@@ -95,7 +95,7 @@ return {
             on_attach = function(bufnr)
                 local function map(mode, l, r, map_opts)
                     map_opts = map_opts or {}
-                    map_opts.buffer = bufnr
+                    map_opts.buf = bufnr
                     vim.keymap.set(mode, l, r, map_opts)
                 end
 

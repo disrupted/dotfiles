@@ -218,12 +218,12 @@ vim.api.nvim_create_autocmd('LspAttach', {
             )
             vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
                 group = augroup_lsp_highlight,
-                buffer = bufnr,
+                buf = bufnr,
                 callback = vim.lsp.buf.document_highlight,
             })
             vim.api.nvim_create_autocmd('CursorMoved', {
                 group = augroup_lsp_highlight,
-                buffer = bufnr,
+                buf = bufnr,
                 callback = vim.lsp.buf.clear_references,
             })
         end
@@ -247,13 +247,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
                 'FocusGained',
                 'CursorHold',
             }, {
-                buffer = bufnr,
+                buf = bufnr,
                 callback = function()
                     vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
                 end,
             })
             vim.api.nvim_create_autocmd('ModeChanged', {
-                buffer = bufnr,
+                buf = bufnr,
                 callback = function(ev)
                     local _, new_mode = unpack(vim.split(ev.match, ':'))
                     if
@@ -286,7 +286,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
         local client = vim.lsp.get_client_by_id(args.data.client_id)
         if client:supports_method 'textDocument/signatureHelp' then
             vim.api.nvim_create_autocmd('CursorHoldI', {
-                buffer = bufnr,
+                buf = bufnr,
                 callback = function()
                     vim.defer_fn(vim.lsp.buf.signature_help, 200)
                 end,

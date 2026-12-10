@@ -89,18 +89,18 @@ return {
             pattern = 'OverseerList',
             callback = function(args)
                 vim.api.nvim_create_autocmd({ 'BufEnter', 'WinEnter' }, {
-                    buffer = args.buf,
+                    buf = args.buf,
                     callback = require('conf.ui').cursor.hide,
                 })
                 vim.api.nvim_create_autocmd({ 'BufLeave', 'WinLeave' }, {
-                    buffer = args.buf,
+                    buf = args.buf,
                     callback = require('conf.ui').cursor.show,
                 })
                 vim.schedule(function()
                     for _, win in ipairs(vim.api.nvim_list_wins()) do
                         if vim.api.nvim_win_get_buf(win) == args.buf then
                             vim.api.nvim_create_autocmd('CmdlineLeave', {
-                                buffer = args.buf,
+                                buf = args.buf,
                                 callback = function()
                                     if vim.api.nvim_get_current_win() == win then
                                         require('conf.ui').cursor.hide()

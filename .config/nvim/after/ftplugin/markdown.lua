@@ -1,6 +1,6 @@
 -- remove conflicting keymaps
-vim.keymap.del('n', '[[', { buffer = true })
-vim.keymap.del('n', ']]', { buffer = true })
+vim.keymap.del('n', '[[', { buf = 0 })
+vim.keymap.del('n', ']]', { buf = 0 })
 
 if
     (vim.bo.readonly or vim.bo.buftype == 'nofile')

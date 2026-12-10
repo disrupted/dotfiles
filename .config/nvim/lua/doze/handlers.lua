@@ -91,7 +91,7 @@ local function on_event(event, pattern, names)
             end
             -- User events match on their pattern, not on a buffer.
             local target = ev.event == 'User' and { pattern = ev.match }
-                or { buffer = ev.buf }
+                or { buf = ev.buf }
             for _, state in ipairs(states) do
                 if not state.exclude then
                     exec(
