@@ -69,6 +69,7 @@
       // CARGO_HOME, set in the mise config
       "$XDG_DATA_HOME/mise/cargo",
       "$HOME/.nx",
+      "$HOME/.pkl/cache",
       "$XDG_DATA_HOME/aube",
       "$XDG_STATE_HOME/mise",
       // agents install here, never into the host's mise dirs, which run unsandboxed
