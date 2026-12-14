@@ -29,6 +29,10 @@ return {
         },
     },
     config = function()
-        require('rextask').setup()
+        require('rextask').setup({
+            root = function()
+                return vim.g.workspace_root
+            end,
+        })
     end,
 }
