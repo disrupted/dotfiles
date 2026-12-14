@@ -2,8 +2,8 @@ local function is_poetry_installed()
     return vim.fn.executable('poetry') == 1
 end
 
-local function is_poetry_pyproject()
-    return vim.uv.fs_stat('poetry.lock') ~= nil
+local function project_root()
+    return vim.fs.root(0, 'poetry.lock')
 end
 
 ---@module 'overseer'
@@ -11,14 +11,17 @@ end
 return {
     name = 'Poetry',
     builder = function()
+        local root = project_root() or vim.fn.getcwd()
         ---@type overseer.TaskDefinition
         return {
             cmd = 'Poetry',
+            cwd = root,
             strategy = {
                 'orchestrator',
                 tasks = {
                     {
                         cmd = 'poetry lock',
+                        cwd = root,
                         components = {
                             {
                                 'open_output',
@@ -32,6 +35,7 @@ return {
                     },
                     {
                         cmd = 'poetry sync',
+                        cwd = root,
                         components = {
                             {
                                 'open_output',
@@ -55,7 +59,7 @@ return {
             local fname = vim.fs.basename(filepath)
             return fname == 'pyproject.toml'
                 and is_poetry_installed()
-                and is_poetry_pyproject()
+                and project_root() ~= nil
         end,
     },
 }

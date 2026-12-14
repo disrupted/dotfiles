@@ -4,13 +4,13 @@ vim.api.nvim_create_autocmd('BufWritePost', {
         { clear = true }
     ),
     pattern = 'pyproject.toml',
-    callback = function()
+    callback = function(args)
         local overseer = require('overseer')
-        if vim.fn.executable('uv') == 1 and vim.uv.fs_stat('uv.lock') ~= nil then
+        if vim.fn.executable('uv') == 1 and vim.fs.root(args.buf, 'uv.lock') then
             overseer.run_task({ name = 'uv' })
         elseif
             vim.fn.executable('poetry') == 1
-            and vim.uv.fs_stat('poetry.lock') ~= nil
+            and vim.fs.root(args.buf, 'poetry.lock')
         then
             overseer.run_task({ name = 'Poetry' })
         else
