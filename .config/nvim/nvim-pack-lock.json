@@ -223,7 +223,7 @@
       "src": "https://github.com/rest-nvim/rest.nvim"
     },
     "rextask": {
-      "rev": "3224887d4eae15eb16770987a720ea86857e465c",
+      "rev": "9a51f3759ca47e459ff93419bb442925662664e8",
       "src": "https://github.com/disrupted/rextask"
     },
     "ripple.nvim": {
