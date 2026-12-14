@@ -61,7 +61,7 @@ maki.setup({
 		list = { enabled = true },
 		index = { enabled = false },
 		edit = { edit_lines = true, insert_lines = false, multiedit = true },
-		view_image = { enabled = false },
+		view_image = { enabled = true },
 		memory = { enabled = false },
 		skill = { enabled = true },
 		question = { enabled = true },
