@@ -130,7 +130,7 @@ return {
                 icon = icons.git.pull_request,
             },
             {
-                '<A-d>',
+                '<M-d>',
                 function()
                     Snacks.scratch({ ft = 'lua' } --[[@as snacks.scratch.Config]])
                 end,

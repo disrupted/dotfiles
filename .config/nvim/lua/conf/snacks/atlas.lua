@@ -13,9 +13,9 @@ local M = {}
 -- items have neither, so disable the inherited mappings that would otherwise
 -- be no-ops (or warn about unsupported live search).
 local DISABLED_SOURCE_KEYS = {
-    '<A-f>', -- toggle_follow
-    '<A-h>', -- toggle_hidden
-    '<A-i>', -- toggle_ignored
+    '<M-f>', -- toggle_follow
+    '<M-h>', -- toggle_hidden
+    '<M-i>', -- toggle_ignored
     '<C-g>', -- toggle_live / print_path
     '<C-q>', -- qflist
     '<C-s>', -- edit_split
@@ -40,13 +40,13 @@ end
 ---@type table<string, conf.snacks.atlas.Filter>
 local FILTERS = {
     mine = {
-        key = '<A-a>',
+        key = '<M-a>',
         icon = icons.misc.user,
         desc = 'Authored or assigned to me',
         qualifier = 'involves:@me',
     },
     review_requested = {
-        key = '<A-r>',
+        key = '<M-r>',
         icon = icons.git.review,
         desc = 'Review requested',
         qualifier = 'review-requested:@me',
@@ -590,19 +590,19 @@ M.pr = {
 ---@type table<string, conf.snacks.atlas.Filter>
 local ISSUE_FILTERS = {
     assigned_me = {
-        key = '<A-a>',
+        key = '<M-a>',
         icon = icons.misc.user,
         desc = 'Assigned to me',
         qualifier = 'assignee:@me',
     },
     created_me = {
-        key = '<A-c>',
+        key = '<M-c>',
         icon = icons.misc.user_plus,
         desc = 'Created by me',
         qualifier = 'author:@me',
     },
     mentioned_me = {
-        key = '<A-n>',
+        key = '<M-n>',
         icon = icons.git.review,
         desc = 'Mentions me',
         qualifier = 'mentions:@me',

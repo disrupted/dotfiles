@@ -441,7 +441,7 @@ vim.o.termguicolors = true
 -----------------------------------------------------------------------------//
 -- Mappings {{{1
 -----------------------------------------------------------------------------//
-vim.keymap.set('n', '<A-r>', '<cmd>restart<CR>')
+vim.keymap.set('n', '<M-r>', '<cmd>restart<CR>')
 
 -- disable suspend
 vim.keymap.set({ 'n', 'i', 'v', 'x', 's', 'o', 'c', 't' }, '<C-z>', '<Nop>')
