@@ -26,6 +26,7 @@
     // Default "shared_memory_only" denies POSIX semaphores (sem_open -> EPERM), which Python
     // multiprocessing needs. SysV semaphores (lmdb) are a separate seatbelt rule, see below.
     "ipc_mode": "full",
+    "session_socket_auth": true,
   },
   "workdir": { "access": "readwrite" },
   "filesystem": {
