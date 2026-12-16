@@ -9,9 +9,8 @@ def --env prepend-path [paths: list<string>] {
   }
 }
 
-# brew-prefix setup
-# mise's brew backend pours formulae into /opt/homebrew, so this configures the
-# prefix that remains after Homebrew itself is uninstalled.
+# mise's brew backend pours formulae into /opt/homebrew, which remains after
+# Homebrew itself is uninstalled.
 def --env setup-brew-prefix [hb: string] {
   prepend-path [
     ($hb | path join "bin")
@@ -25,17 +24,8 @@ def --env setup-brew-prefix [hb: string] {
   $env.PKG_CONFIG_PATH = ($env.PKG_CONFIG_PATH? | default "" | str trim | $"($in) ($hb)/opt/zlib/lib/pkgconfig" | str trim)
 }
 
-# Prefer a known prefix instead of shelling out to a `brew` binary.
-let brew_prefix = match $nu.os-info.name {
-  "macos" => "/opt/homebrew"
-  "linux" => "/home/linuxbrew/.linuxbrew"
-  _ => null
-}
-
-# The prefix (not a `brew` executable) is what matters: mise pours packages into
-# /opt/homebrew, so configure it whenever the prefix exists.
-if ($brew_prefix != null and (($brew_prefix | path join "opt") | path exists)) {
-  setup-brew-prefix $brew_prefix
+if $nu.os-info.name == "macos" and ("/opt/homebrew/opt" | path exists) {
+  setup-brew-prefix "/opt/homebrew"
 }
 
 # Fallback paths
