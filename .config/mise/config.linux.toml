@@ -15,10 +15,20 @@ uris = "https://pkgs.tailscale.com/stable/debian"
 key = "https://pkgs.tailscale.com/stable/debian/trixie.gpg"
 fingerprint = "2596 A99E AAB3 3821 893C 0A79 458C A832 957F 5868"
 
+# https://docs.docker.com/engine/install/debian/
+[bootstrap.apt.sources.docker]
+uris = "https://download.docker.com/linux/debian"
+components = "stable"
+key = "https://download.docker.com/linux/debian/gpg"
+fingerprint = "9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88"
+
 [bootstrap.packages]
 "apt:nushell" = "latest"
 "apt:tailscale" = "latest"
-"apt:mediainfo" = "latest"
+"apt:docker-ce" = "latest"
+"apt:docker-ce-cli" = "latest"
+"apt:containerd.io" = "latest"
+"apt:docker-compose-plugin" = "latest"
 
 [bootstrap.user]
 login_shell = "/usr/bin/nu"

@@ -117,8 +117,6 @@ RIPGREP_CONFIG_PATH = "{{env.HOME}}/.config/ripgrep/config"
 experimental = true
 task.run_auto_install = false
 exec_auto_install = true
-# experimental and slows down `mise search`; opt in per project
-disable_backends = ["truebrew"]
 
 # dotfiles are versioned in ~/.dotfiles (git), not mise's own history/capture
 [settings.history]
