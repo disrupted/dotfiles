@@ -313,6 +313,7 @@ vim.lsp.enable({
     'expert',
     'gitlab_ci_ls',
     'helm_ls',
+    'hk',
     'light_json',
     'luau_lsp',
     'mise',
