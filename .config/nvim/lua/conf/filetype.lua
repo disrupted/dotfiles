@@ -1,3 +1,11 @@
+local function in_chart(ft)
+    return function(path)
+        if vim.fs.root(path, 'Chart.yaml') then
+            return ft
+        end
+    end
+end
+
 vim.filetype.add({
     extension = {
         avsc = 'json',
@@ -23,5 +31,12 @@ vim.filetype.add({
         ['${HOME}/%.config/mise/config%.toml'] = 'toml.mise',
         ['.*%.gitlab%-ci%.yml'] = 'yaml.gitlab',
         ['%.env%..*'] = 'ini',
+        -- helm-ls.nvim's ftdetect only runs once the plugin is loaded, which needs ft=helm
+        ['.*/templates/.*%.tpl'] = in_chart('helm'),
+        ['.*/templates/.*%.ya?ml'] = in_chart('helm'),
+        ['.*/templates/.*%.txt'] = in_chart('helm'),
+        ['values.*%.ya?ml'] = in_chart('yaml.helm-values'),
+        ['helmfile.*%.ya?ml'] = 'helm',
+        ['helmfile.*%.ya?ml%.gotmpl'] = 'helm',
     },
 })
