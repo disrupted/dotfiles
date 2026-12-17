@@ -26,7 +26,7 @@ return {
         'typescriptreact',
     },
     root_markers = root_markers,
-    root_dir = project.lsp_root_dir(root_markers, 'tsc'),
+    root_dir = project.lsp_root_dir(root_markers, 'tsc', { unless = 'tsrs' }),
     on_init = function(client)
         client.server_capabilities.documentFormattingProvider = false
         client.server_capabilities.documentRangeFormattingProvider = false

@@ -248,8 +248,10 @@ local path_aware = setmetatable({}, { __mode = 'k' })
 --- started eagerly. `on_skip` is called when the server doesn't apply.
 ---@param markers (string|string[])[]
 ---@param bin string
+---@param opts? { unless?: string } skip roots where the `unless` executable exists
 ---@return fun(source: integer|string, on_dir: fun(root_dir?: string), on_skip?: fun())
-function M.lsp_root_dir(markers, bin)
+function M.lsp_root_dir(markers, bin, opts)
+    local unless = opts and opts.unless
     local fn = function(source, on_dir, on_skip)
         on_skip = on_skip or function() end
         local root = vim.fs.root(source, markers)
@@ -257,11 +259,20 @@ function M.lsp_root_dir(markers, bin)
             on_skip()
             return
         end
-        M.executable(M.of(root) or root, bin, function(path)
-            if path then
-                on_dir(root)
-            else
+        local env_root = M.of(root) or root
+        M.executable(env_root, bin, function(path)
+            if not path then
                 on_skip()
+            elseif unless then
+                M.executable(env_root, unless, function(preferred)
+                    if preferred then
+                        on_skip()
+                    else
+                        on_dir(root)
+                    end
+                end)
+            else
+                on_dir(root)
             end
         end)
     end
