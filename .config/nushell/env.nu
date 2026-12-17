@@ -9,12 +9,6 @@ def --env prepend-path [paths: list<string>] {
   }
 }
 
-# mise's brew backend pours formulae into /opt/homebrew, which remains after
-# Homebrew itself is uninstalled.
-if $nu.os-info.name == "macos" and ("/opt/homebrew/opt" | path exists) {
-  prepend-path [/opt/homebrew/bin /opt/homebrew/sbin]
-}
-
 # Fallback paths
 prepend-path [/usr/local/bin]
 prepend-path [($env.HOME | path join ".local" "bin")]
