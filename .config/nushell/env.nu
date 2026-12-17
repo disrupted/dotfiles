@@ -11,21 +11,8 @@ def --env prepend-path [paths: list<string>] {
 
 # mise's brew backend pours formulae into /opt/homebrew, which remains after
 # Homebrew itself is uninstalled.
-def --env setup-brew-prefix [hb: string] {
-  prepend-path [
-    ($hb | path join "bin")
-    ($hb | path join "sbin")
-    ($hb | path join "opt" "llvm" "bin")
-  ]
-
-  $env.LDFLAGS = $" -L($hb)/opt/zlib/lib -L($hb)/opt/bzip2/lib -L($hb)/opt/llvm/lib -Wl,-rpath,($hb)/opt/llvm/lib -L($hb)/opt/openssl@4/lib"
-  $env.CFLAGS = $" -I($hb)/opt/openssl@4/include"
-  $env.CPPFLAGS = $" -I($hb)/opt/zlib/include -I($hb)/opt/bzip2/include -I($hb)/opt/llvm/include -I($hb)/opt/openssl@4/include"
-  $env.PKG_CONFIG_PATH = ($env.PKG_CONFIG_PATH? | default "" | str trim | $"($in) ($hb)/opt/zlib/lib/pkgconfig" | str trim)
-}
-
 if $nu.os-info.name == "macos" and ("/opt/homebrew/opt" | path exists) {
-  setup-brew-prefix "/opt/homebrew"
+  prepend-path [/opt/homebrew/bin /opt/homebrew/sbin /opt/homebrew/opt/llvm/bin]
 }
 
 # Fallback paths
