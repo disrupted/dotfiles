@@ -66,8 +66,5 @@ prepend_keymap = [
   { on = ["o", "s"], run = ["sort size --reverse=no", "linemode size"], desc = "Sort by size" },
   { on = ["o", "S"], run = ["sort size --reverse", "linemode size"], desc = "Sort by size (reverse)" },
 
-  # quick navigation to media folders
-  { on = ["g", "d"], run = "cd /union/downloads", desc = "Go to /union/downloads" },
-  { on = ["g", "t"], run = "cd /union/tvshows", desc = "Go to /union/tvshows" },
-  { on = ["g", "m"], run = "cd /union/movies", desc = "Go to /union/movies" },
+  { on = "'", run = "plugin bunny", desc = "Jump to a bookmark" },
 ]

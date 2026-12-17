@@ -18,5 +18,10 @@ use = "yazi-rs/plugins:toggle-pane"
 rev = "6229767"
 hash = "5b2fbef7d1513ce38ff72623a071a5e"
 
+[[plugin.deps]]
+use = "stelcodes/bunny"
+rev = "8f3f84e"
+hash = "18a2829738214fe9bca99a2fef19113d"
+
 [flavor]
 deps = []

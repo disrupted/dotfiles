@@ -2,6 +2,13 @@ require("full-border"):setup({
 	type = ui.Border.ROUNDED,
 })
 
+-- Host-specific bookmarks come from an optional plugin deployed outside this repo, e.g. ~/homelab.
+local has_hops, hops = pcall(require, "hops")
+require("bunny"):setup({
+	hops = has_hops and hops.hops or {},
+	fuzzy_cmd = "sk",
+})
+
 -- The preset renders the hovered row's leading/trailing padding with a style
 -- that drops the current-line highlight, leaving a 1-cell gap on each side.
 -- Draw that padding with the row's own style instead so the highlight is flush.
