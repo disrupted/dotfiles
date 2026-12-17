@@ -1,5 +1,7 @@
+require("mime-ext"):setup()
+
 require("full-border"):setup({
-	type = ui.Border.ROUNDED,
+	set = "rounded",
 })
 
 -- Host-specific bookmarks come from an optional plugin deployed outside this repo, e.g. ~/homelab.
@@ -34,7 +36,7 @@ end
 if Entity and Entity.icon then
 	local orig_icon = Entity.icon
 	Entity.icon = function(self)
-		local c = self._file.cha or self._file.stat
+		local c = self._file.stat or self._file.cha
 		if self._file.is_hovered or (c and c.is_dir) then
 			return orig_icon(self)
 		end
@@ -47,9 +49,9 @@ end
 -- Left : mode  perm  owner  group  mtime
 -- Right: [selected-size sum]  position  percent
 if Status and Status.children_add then
-	-- This Yazi build exposes file metadata as `cha`; newer builds also have `stat`.
+	-- `cha` is the older name for `stat` on release builds.
 	local function meta(h)
-		return h.cha or h.stat
+		return h.stat or h.cha
 	end
 
 	-- Guard each segment so a failure can't blank the whole UI.

@@ -5,16 +5,13 @@ ratio = [0, 4, 3]
 linemode = "size"
 
 [preview]
-max_width = 4000
-max_height = 3000
+max_width = 1000
+max_height = 1000
 
 [tasks]
 suppress_preload = true
 
 [plugin]
-prepend_fetchers = [
-  { group = "mime", url = "*", run = "mime-ext", if = "!(mime|dummy)", prio = "high" },
-]
 prepend_previewers = [
   { mime = "{audio,video}/*", run = "mediainfo" },
   { mime = "application/subrip", run = "code" },

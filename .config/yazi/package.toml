@@ -1,21 +1,21 @@
 [[plugin.deps]]
 use = "boydaihungst/mediainfo"
-rev = "f1cec0b"
-hash = "fd9312e974c63438b1f8737711462d52"
+rev = "f6e4760"
+hash = "45f41d67cf4a0b0943c590a9dfd67b85"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:full-border"
-rev = "6229767"
-hash = "f281261ff04ad7ec867c3f802a50835f"
+rev = "8fcb469"
+hash = "17ebde15c4349f90aedbc45984b98db2"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:mime-ext"
-rev = "03cdd4b"
-hash = "48a77ab785d1ee73bc2d7bbe2a4c2090"
+rev = "8fcb469"
+hash = "606a2b2f306ad947de3fc805ad9ecee3"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:toggle-pane"
-rev = "6229767"
+rev = "8fcb469"
 hash = "5b2fbef7d1513ce38ff72623a071a5e"
 
 [[plugin.deps]]
