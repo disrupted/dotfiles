@@ -184,6 +184,8 @@ exclude = [
 # link whole dir: new files land in the repo; pickers skip per-file symlinks
 [dotfile_groups.home.entries]
 "~/.config/nvim" = { mode = "symlink" }
+# work machines add their own servers to it
+"~/.config/maki/mcp.toml/home" = { merge = true }
 # boxd writes to ~/.ssh/config, so it stays local
 "~/.ssh/config/dotfiles" = { line = "Include ~/.ssh/config.d/dotfiles", position = "prepend" }
 
