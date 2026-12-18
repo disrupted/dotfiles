@@ -35,7 +35,7 @@
       "src": "https://github.com/esmuellert/codediff.nvim"
     },
     "csvview.nvim": {
-      "rev": "41b68cfa41ba587cce9dba48c047f4ca0befa02d",
+      "rev": "f61cdcd2053f23df2620cc4f2c6b15bcd19725fa",
       "src": "https://github.com/hat0uma/csvview.nvim"
     },
     "dial.nvim": {
@@ -43,7 +43,7 @@
       "src": "https://github.com/monaqa/dial.nvim"
     },
     "diffs.nvim": {
-      "rev": "ceb2ce26fe65e652201362c0969f95747eaf31ce",
+      "rev": "75b26d8d810c2132d9b43169647e962860058db2",
       "src": "https://github.com/barrettruth/diffs.nvim"
     },
     "diffview.nvim": {
@@ -71,7 +71,7 @@
       "src": "https://github.com/disrupted/github-actions.nvim"
     },
     "gitsigns.nvim": {
-      "rev": "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48",
+      "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "grug-far.nvim": {
@@ -111,7 +111,7 @@
       "src": "https://github.com/danymat/neogen"
     },
     "neogit": {
-      "rev": "0c367e58fd263505b97659343bbaa66abc0e6515",
+      "rev": "d2e984a303db33cf8575201b6a96e29bf757bbcf",
       "src": "https://github.com/NeogitOrg/neogit"
     },
     "neotest": {
@@ -156,11 +156,11 @@
       "src": "https://github.com/mfussenegger/nvim-dap-python"
     },
     "nvim-dap-repl-highlights": {
-      "rev": "f31deba47fe3ee6ff8d2f13d9dbd06b2d1ae06b5",
+      "rev": "393f31b403f276ff7cae2a6a1d6e5a61520197d2",
       "src": "https://github.com/LiadOz/nvim-dap-repl-highlights"
     },
     "nvim-dap-view": {
-      "rev": "f06c8715ea112bd4ae0f3514fecfac8702072e28",
+      "rev": "e5a14a9dbbf8ffe53b590adcc097a8e7f3dd4d60",
       "src": "https://github.com/igorlfs/nvim-dap-view"
     },
     "nvim-dap-virtual-text": {
@@ -180,7 +180,7 @@
       "src": "https://github.com/kylechui/nvim-surround"
     },
     "nvim-treesitter": {
-      "rev": "a7250f678e38943f12cd72c6d962ad564626c0aa",
+      "rev": "56b638318d46d81cc71976dc88fee8ebeb4a80f0",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -190,7 +190,7 @@
       "version": "'main'"
     },
     "nvim-web-devicons": {
-      "rev": "ff24e6b2dca4468aceb55418aa6938273dadb8eb",
+      "rev": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b",
       "src": "https://github.com/kyazdani42/nvim-web-devicons"
     },
     "one.nvim": {
@@ -198,7 +198,7 @@
       "src": "https://github.com/disrupted/one.nvim"
     },
     "overseer.nvim": {
-      "rev": "0c2e3e4d78ef2a816a994389146ffcdeebb8938c",
+      "rev": "7ce566643eab52317c8444ccb99e812da0f85b20",
       "src": "https://github.com/stevearc/overseer.nvim"
     },
     "presenting.nvim": {
@@ -231,7 +231,7 @@
       "src": "https://github.com/ian-howell/ripple.nvim"
     },
     "rustaceanvim": {
-      "rev": "280c3eceb0c37987fa72bbc3aa74665839480a6b",
+      "rev": "e0eaaf0000fb9066643caa090435eaa3326009c1",
       "src": "https://github.com/mrcjkb/rustaceanvim"
     },
     "scope.nvim": {
@@ -243,7 +243,7 @@
       "src": "https://github.com/disrupted/snacks.nvim"
     },
     "sqmeow.nvim": {
-      "rev": "c8626905c6c930ba4503da25738b188566c3260d",
+      "rev": "59245aba13a6fbcbfb690d4c2738f7ccde3677aa",
       "src": "https://github.com/2giosangmitom/sqmeow.nvim"
     },
     "tabout.nvim": {
@@ -255,7 +255,7 @@
       "src": "https://github.com/johmsalas/text-case.nvim"
     },
     "tiny-cmdline.nvim": {
-      "rev": "b6bb66ee46421b7965cbc961c9fae89310a87bd1",
+      "rev": "8f5baa94dda890e8bcad6e303863a9b677e65707",
       "src": "https://github.com/rachartier/tiny-cmdline.nvim"
     },
     "todo-comments.nvim": {
@@ -268,7 +268,7 @@
       "src": "https://github.com/bezhermoso/tree-sitter-ghostty"
     },
     "treewalker.nvim": {
-      "rev": "ed8c5ec9a8bb04f761b41cf4a88ac6606d5153cc",
+      "rev": "627bbb3d6720ee18b7c9f2211a78a6963e5cdaf5",
       "src": "https://github.com/aaronik/treewalker.nvim"
     },
     "trouble.nvim": {
@@ -285,7 +285,7 @@
       "src": "https://github.com/disrupted/which-key.nvim"
     },
     "xcodebuild.nvim": {
-      "rev": "45fe63834becbd879c8bff4165f92d1e460cfb46",
+      "rev": "40ae24e7e32564e450188d600fa9509af7e8346b",
       "src": "https://github.com/wojciech-kulik/xcodebuild.nvim"
     }
   }
