@@ -4,12 +4,12 @@
 $env.PATH = ($env.PATH | prepend ($env.HOME | path join .local/share/mise/shims))
 
 def merged-pr-worktrees [skip: list<string>] {
-    let listing = (wt list --format=json | from json)
+    let listing = wt list --format=json | from json
     let repo = $"($listing.repo.forge.owner)/($listing.repo.forge.name)"
     $listing.items
     | where worktree? != null and not $it.worktree.main and $it.branch not-in $skip
     | par-each {|item|
-        let pr = (gh pr list --repo $repo --head $item.branch --state all --json number,state --limit 1 | from json | get 0?)
+        let pr = gh pr list --repo $repo --head $item.branch --state all --json number,state --limit 1 | from json | get 0?
         {branch: $item.branch, pr: $pr.number?, state: $pr.state?}
     }
     | where state == MERGED
@@ -17,8 +17,11 @@ def merged-pr-worktrees [skip: list<string>] {
 }
 
 def candidates [] {
-    let pruned = (wt step prune --dry-run --min-age 0 --format json | from json | get branch)
-    {pruned: $pruned, merged_prs: (merged-pr-worktrees $pruned)}
+    let pruned = wt step prune --dry-run --min-age 0 --format json | from json | get branch
+    {
+        pruned: $pruned
+        merged_prs: (merged-pr-worktrees $pruned)
+    }
 }
 
 def main [--count] {
