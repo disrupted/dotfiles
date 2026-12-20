@@ -37,14 +37,24 @@
     ],
   },
   "graphql": {},
+  "exec": {
+    "cwd": "${configDir}",
+    "commands": [{
+      "command": "nufmt --stdin",
+      "exts": ["nu"],
+    }],
+  },
   "includes": [
-    "**/*.{ts,tsx,js,jsx,cjs,mjs,json,jsonc,avsc,md,toml,css,html,vue,svelte,astro,jinja2,yaml,yml,graphql,gql,dockerfile}",
+    "**/*.{ts,tsx,js,jsx,cjs,mjs,json,jsonc,avsc,md,toml,css,html,vue,svelte,astro,jinja2,yaml,yml,graphql,gql,dockerfile,nu}",
     "**/Dockerfile",
   ],
   "excludes": [
     "**/node_modules",
     "**/*-lock.json",
     "**/target",
+    // rewritten by their tools
+    "**/.docker/config.json",
+    "**/gh/config.yml",
   ],
   "plugins": [
     "npm:@dprint/typescript@0.104.1",
@@ -56,5 +66,6 @@
     "npm:dprint-plugin-markup@0.28.0",
     "npm:dprint-plugin-yaml@0.6.0",
     "npm:dprint-plugin-graphql@0.2.3",
+    "npm:@dprint/exec@0.9.1/plugin.json@3d65dde97cc4ed73616d0d9c7c446cd2679e7064ff8c128b6a59cdb1a6d09863",
   ],
 }

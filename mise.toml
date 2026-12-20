@@ -1,0 +1,8 @@
+[tools]
+dprint = "0.67.1"
+hk = "2.18.0"
+# TODO: back to github:nushell/nufmt once a release includes the fixes on main
+"cargo:https://github.com/nushell/nufmt" = "branch:main"
+
+[hooks]
+postinstall = "hk install --mise"
