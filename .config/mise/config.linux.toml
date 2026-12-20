@@ -23,6 +23,7 @@ key = "https://download.docker.com/linux/debian/gpg"
 fingerprint = "9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88"
 
 [bootstrap.packages]
+"apt:build-essential" = "latest"
 "apt:nushell" = "latest"
 "apt:tailscale" = "latest"
 "apt:docker-ce" = "latest"
