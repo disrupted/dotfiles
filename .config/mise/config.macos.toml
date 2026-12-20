@@ -22,18 +22,13 @@ cmake = "latest"
 "macos-app:1password" = { cask = "1password" }
 "macos-app:coconutbattery" = { cask = "coconutbattery" }
 "macos-app:home-assistant" = { cask = "home-assistant" }
-"macos-app:mimestream" = { cask = "mimestream" }
 "macos-app:plexamp" = { cask = "plexamp" }
-"macos-app:rapidapi" = { cask = "rapidapi" }
-"macos-app:slack" = { cask = "slack" }
 "macos-app:thingsmacsandboxhelper" = { cask = "thingsmacsandboxhelper" }
-"macos-app:yaak" = { cask = "yaak" }
 
 # casks that macos-app rejects: they ship CLI binaries, pkg installers or fonts
 "brew-cask:betterdisplay" = "latest"
 "brew-cask:font-meslo-lg-nerd-font" = "latest"
 "brew-cask:iina" = "latest"
-"brew-cask:proxyman" = "latest"
 "brew-cask:sf-symbols" = "latest"
 "brew-cask:tailscale-app" = "latest"
 "brew-cask:timemachineeditor" = "latest"
