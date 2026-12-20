@@ -123,7 +123,6 @@ export def gm [] {
 
 export def gp [...args] {
   ^git push ...$args
-  if $env.LAST_EXIT_CODE != 0 { return }
 
   let root = (^git rev-parse --show-toplevel | str trim)
   if ($root | is-empty) { return }
@@ -134,7 +133,7 @@ export def gp [...args] {
   let is_github = ($remote | str contains "github.com")
   let is_gitlab = ($remote | str contains "gitlab.com")
 
-  if (($gh_workflows | path exists) and ($is_github or ((^gh repo view | ignore); $env.LAST_EXIT_CODE == 0))) {
+  if (($gh_workflows | path exists) and ($is_github or (^gh repo view | complete).exit_code == 0)) {
     let max_retries = 50
     mut retry = 0
     mut job = ""
@@ -150,9 +149,9 @@ export def gp [...args] {
       print "Max retries reached, aborting"
       return
     }
-    ^gh run watch --exit-status $job
-    if $env.LAST_EXIT_CODE != 0 { ^gh run view --log-failed $job }
-  } else if (($glab_ci | path exists) and ($is_gitlab or ((^glab repo view | ignore); $env.LAST_EXIT_CODE == 0))) {
+    let passed = try { ^gh run watch --exit-status $job; true } catch { false }
+    if not $passed { ^gh run view --log-failed $job }
+  } else if (($glab_ci | path exists) and ($is_gitlab or (^glab repo view | complete).exit_code == 0)) {
     ^glab ci view
   }
 }
@@ -164,8 +163,7 @@ export def gh-ci-retry [max_retries: int = 20] {
   mut retry = 0
   while $retry < $max_retries {
     ^gh run rerun $job --failed
-    ^gh run watch --exit-status $job
-    if $env.LAST_EXIT_CODE == 0 { break }
+    if (try { ^gh run watch --exit-status $job; true } catch { false }) { break }
     print "retrying..."
     $retry = $retry + 1
   }
