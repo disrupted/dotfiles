@@ -50,7 +50,7 @@ artifact = "Hammerspoon 2.app"
 [env]
 # brew bootstrap packages get no shims
 _.path = [
-  "/opt/homebrew/opt/gnu-sed/libexec/gnubin",  # shadow BSD sed with gnu-sed
+  "/opt/homebrew/opt/gnu-sed/libexec/gnubin", # shadow BSD sed with gnu-sed
   "/opt/homebrew/bin",
   "/opt/homebrew/sbin",
 ]
@@ -107,8 +107,8 @@ save_new_documents_to_cloud = false
 
 [bootstrap.settings.macos.defaults]
 NSGlobalDomain = { NSWindowShouldDragOnGesture = "YES", AppleShowAllExtensions = true, NSAutomaticQuoteSubstitutionEnabled = false, NSAutomaticDashSubstitutionEnabled = false, NSAutomaticPeriodSubstitutionEnabled = false, NSNavPanelExpandedStateForSaveMode = true, NSNavPanelExpandedStateForSaveMode2 = true, PMPrintingExpandedStateForPrint = true, PMPrintingExpandedStateForPrint2 = true }
-"com.apple.dock" = { tilesize = 44.0 }  # Dock stores it as a float
-"com.apple.finder" = { FXDefaultSearchScope = "SCcf" }  # search current folder
+"com.apple.dock" = { tilesize = 44.0 } # Dock stores it as a float
+"com.apple.finder" = { FXDefaultSearchScope = "SCcf" } # search current folder
 "com.apple.desktopservices" = { DSDontWriteNetworkStores = true, DSDontWriteUSBStores = true }
 "com.apple.TimeMachine" = { DoNotOfferNewDisksForBackup = true }
 "com.apple.screencapture" = { name = "screen", location = "~/Pictures/Screenshots" }

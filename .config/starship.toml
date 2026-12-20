@@ -1,4 +1,4 @@
-"$schema" = 'https://starship.rs/config-schema.json'
+"$schema" = "https://starship.rs/config-schema.json"
 add_newline = false
 format = "$directory$git_branch$git_status$git_state$line_break$character"
 right_format = "$status$cmd_duration$python$nodejs$bun$deno$rust$golang"
@@ -27,7 +27,7 @@ format = "[$branch]($style) "
 [git_status]
 disabled = true # not async
 style = "yellow"
-format = '([$ahead_behind$stashed $modified $untracked]($style) )'
+format = "([$ahead_behind$stashed $modified $untracked]($style) )"
 modified = "!$count"
 untracked = "?$count"
 staged = ""
