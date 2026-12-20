@@ -19,8 +19,13 @@ prepend-path [($env.HOME | path join ".local" "bin")]
 const mise_activate = ($nu.cache-dir | path join "mise.nu")
 mkdir ($mise_activate | path dirname)
 if (which mise | is-not-empty) {
-  # HACK: mise emits `from csv --no-infer`, deprecated since nu 0.118. Remove once mise drops it.
-  ^mise activate nu | str replace --all ' --no-infer' '' | save -f $mise_activate
+  # HACK: mise emits `from csv --no-infer` (deprecated in nu 0.118) and a positional `context`
+  # completer input (deprecated in nu 0.116). Remove once mise emits neither.
+  ^mise activate nu
+  | str replace --all ' --no-infer' ''
+  | str replace '[context: string]' '[buffer: string]'
+  | str replace '--line $context' '--line $buffer'
+  | save -f $mise_activate
 } else {
   "" | save -f $mise_activate
 }
