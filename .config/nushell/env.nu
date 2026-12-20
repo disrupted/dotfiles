@@ -15,8 +15,8 @@ prepend-path [($env.HOME | path join ".local" "bin")]
 
 # mise activation (official): regenerated on every startup so its embedded PATH
 # baseline is never stale and it follows mise upgrades; `use`d in config.nu.
-# Named mise-activate.nu so its exported `main` doesn't shadow the `mise` command.
-const mise_activate = ($nu.cache-dir | path join "mise-activate.nu")
+# The module must be named mise.nu so its `main` becomes the `mise` wrapper.
+const mise_activate = ($nu.cache-dir | path join "mise.nu")
 mkdir ($mise_activate | path dirname)
 if (which mise | is-not-empty) {
   ^mise activate nu | save -f $mise_activate
