@@ -34,7 +34,7 @@ maki.setup({
 		},
 	},
 	provider = WORK and {
-		default_model = "claude-agent/claude-opus-5-5",
+		default_model = "claude-agent/claude-opus-5-6",
 		allowed_models = {
 			"openai/gpt-6.1-sol",
 			"claude-agent/claude-{haiku,sonnet,opus,fable}-5-*",
@@ -44,9 +44,9 @@ maki.setup({
 			"openai/gpt-6-sol",
 		},
 	} or {
-		default_model = "claude-code/claude-opus-5-5",
+		default_model = "claude-code/claude-opus-5-6",
 		allowed_models = {
-			"claude-code/claude-{haiku,sonnet,opus}-5-5",
+			"claude-code/claude-{haiku-5-5,sonnet-5-6,opus-5-6}",
 		},
 	},
 	agent = {
