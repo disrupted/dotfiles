@@ -45,7 +45,7 @@ docker-compose = { version = "latest", depends = [
   "docker-cli",
 ], postinstall = { run = "mkdir -p ~/.docker/cli-plugins && ln -sf \"$MISE_TOOL_INSTALL_PATH/docker-cli-plugin-docker-buildx\" ~/.docker/cli-plugins/docker-buildx", when = "always" } }
 # bump together with mise (`mise self-update <version>`), then run `mise run agent:smoke-test`
-nono = "0.83.0"
+nono = "0.84.0"
 # until transcript views land upstream: https://github.com/tontinton/maki/discussions/1785
 "cargo:https://github.com/disrupted/maki" = { version = "tag:v0.8.2-calm.1", crate = "maki", depends = [
   "rust",
