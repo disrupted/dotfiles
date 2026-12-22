@@ -35,7 +35,7 @@ maki.setup({
 			task = 5,
 			grep = 0,
 			read = 0,
-			write = 1,
+			write = 0,
 			web = 1,
 			other = 1,
 		},
