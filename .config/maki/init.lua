@@ -79,11 +79,11 @@ maki.setup({
 
 require("nu")
 
--- tree-sitter highlighting for Nushell (needs the prototype/treesitter-highlight build)
-do
-	local site = "~/.local/share/nvim/site"
-	local ok, added = pcall(maki.treesitter.language.add, "nu", { path = site .. "/parser/nu.so" })
-	local query = ok and added and maki.fs.read(site .. "/queries/nu/highlights.scm")
+-- query.set is missing in maki releases without https://github.com/tontinton/maki/pull/1679
+if maki.treesitter.query.set then
+	local data = maki.uv.os_homedir() .. "/.local/share"
+	local ok, added = pcall(maki.treesitter.language.add, "nu", { path = data .. "/maki/grammars/nu.wasm" })
+	local query = ok and added and maki.fs.read(data .. "/nvim/site/queries/nu/highlights.scm")
 	if query then
 		maki.treesitter.query.set("nu", "highlights", query)
 		maki.treesitter.language.register("nu", { "nushell" })
