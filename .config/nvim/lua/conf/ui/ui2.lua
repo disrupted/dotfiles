@@ -1,4 +1,5 @@
 vim.o.cmdheight = 0
+vim.opt.shortmess:append('u')
 vim.o.messagesopt = table.concat({
     'hit-enter',
     'history:1000',
@@ -46,48 +47,42 @@ ui2.enable({
     },
 })
 
-local skip_messages = {
-    -- Write
-    '%d+L, %d+B written',
-
-    -- Search
-    '; after #%d+',
-    '; before #%d+',
-    'E486: Pattern not found:',
-
-    -- QuickFix
+local skip_errors = {
+    'E21: Cannot make changes, \'modifiable\' is off',
     'E42: No Errors',
+    'E486: Pattern not found:',
     'E553: No more items',
+}
 
-    -- Edit
+local skip_messages = {
+    '%d+L, %d+B written',
     '%d+ less lines',
     '%d+ fewer lines',
     '%d+ more lines',
-    '%d+ change;',
-    '%d+ line less;',
-    '%d+ more lines?;',
-    '%d+ fewer lines;?',
     '1 more line',
     '1 line less',
     '^Hunk %d+ of %d+$',
-    'Already at newest change',
-    'Already at oldest change',
-    'E21: Cannot make changes, \'modifiable\' is off',
-
     '%d lines yanked',
-    'no lines in buffer',
-
-    -- Undo/Redo
-    '%d+ changes?;',
-    ' changes; brefore #',
-    ' changes; after #',
-    ' 1 change; before #',
-    ' 1 change; after #',
-
-    -- Move lines
+    '%-%-No lines in buffer%-%-',
     ' lines moved',
     ' lines indented',
 }
+
+local error_kinds = {
+    emsg = true,
+    echoerr = true,
+    lua_error = true,
+    rpc_error = true,
+}
+
+---@param msg string
+---@param patterns string[]
+---@return boolean
+local function matches_any(msg, patterns)
+    return vim.iter(patterns):any(function(pattern)
+        return msg:find(pattern) ~= nil
+    end)
+end
 
 local normalized_content = function(src)
     if type(src) ~= 'table' then
@@ -110,10 +105,11 @@ local orig_msg_show = messages.msg_show
 messages.msg_show = function(kind, content, replace_last, history, append, id, trigger)
     local msg = normalized_content(content)
 
-    for _, pat in ipairs(skip_messages) do
-        if msg:find(pat) then
-            return
-        end
+    if
+        matches_any(msg, skip_errors)
+        or (not error_kinds[kind] and matches_any(msg, skip_messages))
+    then
+        return
     end
 
     orig_msg_show(kind, content, replace_last, history, append, id, trigger)
