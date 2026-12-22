@@ -1,6 +1,7 @@
 # Launch-dependent nono flags, applied by mod.nu. A rule applies when all its conditions hold:
 #   launched_in  launch dir is one of these dirs under $HOME, or inside one
 #   secret       fnox can resolve this secret in the launch dir
+#   host         this machine has that hostname
 # rules.<name>.toml files next to this one add machine-specific rules, e.g. from dotfiles-private.
 
 # dotfiles mode. ~/.local itself can't be granted: it contains nono's state dir.

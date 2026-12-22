@@ -15,9 +15,15 @@ def --wrapped fails [...cmd] {
     }
 }
 
+# Not touch: Landlock doesn't restrict timestamps, so it succeeds on read-only files
 def cannot-write [path: path] {
     let existed = $path | path exists
-    if (^touch $path | complete).exit_code == 0 {
+    if (try {
+        "" | save --append $path
+        true
+    } catch {
+        false
+    }) {
         if not $existed { rm $path }
         error make {msg: $"($path) is writable"}
     }
@@ -106,7 +112,7 @@ def main [agent: string] {
         (check $"($agent) --version" { succeeds $agent --version })
         (check "mise x in a throwaway project in /tmp" { throwaway-project })
         (check "git clone" { clone })
-        (check "reads anywhere in $HOME" { succeeds ls $"($config)" })
+        (check "reads anywhere in $HOME" { succeeds ls $"($config)/nushell" })
         (check "~/.ssh stays hidden" { fails ls $"($home)/.ssh" })
         (check "fnox config stays hidden" { fails ls $"($config)/fnox" })
         (check "fnox lease cache stays hidden" { fails ls $"($state)/fnox" })
@@ -169,7 +175,7 @@ def "main dotfiles" [] {
     let repo = $"($env.HOME)/.dotfiles/.config"
     let results = [
         (
-            check "dotfiles are writable" { can-create $"($env.HOME)/.dotfiles/.nono-smoke-probe" }
+            check "dotfiles are writable" { can-create $"($repo)/maki/.nono-smoke-probe" }
         )
         (
             check "launcher can't be rewritten" { cannot-write $"($config)/nono/agents/mod.nu" }

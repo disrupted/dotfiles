@@ -25,22 +25,52 @@ export def available-secrets []: nothing -> list<string> {
     | get key
 }
 
-# Everything in $HOME is readable; the profile's deny groups still hide secrets. nono refuses
-# grants that cover its own state, so $HOME is granted entry by entry around it.
-def read-grants [dir: path, protected: list<path>]: nothing -> list<string> {
-    ls --all $dir | get name | each {|path|
-    if $path in $protected {
-      []
-    } else if ($protected | any {|p| $p | str starts-with $"($path)/" }) {
-      read-grants $path $protected
-    } else if not ($path | path exists) {
-      []
+def expand-vars []: list<string> -> list<string> {
+    each {|path|
+    $path
+    | str replace '$XDG_CONFIG_HOME' ($env.XDG_CONFIG_HOME? | default ($nu.home-dir | path join .config))
+    | str replace '$XDG_STATE_HOME' ($env.XDG_STATE_HOME? | default ($nu.home-dir | path join .local state))
+    | str replace '$HOME' $nu.home-dir
+  }
+}
+
+# Landlock can't deny a path inside a grant, so on Linux the grants have to leave these out
+def denied-paths [agent: string]: nothing -> list<string> {
+    if $nu.os-info.name != linux { return [] }
+    let nono = ^mise which nono
+    let profile = ^$nono --silent profile show $agent --json | from json
+    let bypassed = $profile.filesystem.bypass_protection? | default [] | expand-vars
+    ^$nono --silent profile groups --json
+    | from json
+    | where name in $profile.groups.include and ($it.deny | is-not-empty)
+    | par-each {|group| ^$nono --silent profile groups $group.name --json | from json | get deny.access? | default [] }
+    | flatten
+    | get expanded
+    | append ($profile.filesystem.deny? | default [] | expand-vars)
+    | where $it not-in $bypassed
+}
+
+def contains-any [paths: list<path>]: string -> bool {
+    let prefix = $"($in)/"
+    $paths | any { str starts-with $prefix }
+}
+
+# Grants `path`, or if it contains excluded paths, its entries around them
+def grants-around [
+    path: path
+    excluded: list<path>
+    dir_flag: string
+    file_flag: string
+]: nothing -> list<string> {
+    if $path in $excluded or not ($path | path exists) {
+        []
+    } else if ($path | contains-any $excluded) {
+        ls --all $path | get name | each { grants-around $in $excluded $dir_flag $file_flag } | flatten
     } else if ($path | path expand | path type) == dir {
-      [--read $path]
+        [$dir_flag $path]
     } else {
-      [--read-file $path]
+        [$file_flag $path]
     }
-  } | flatten
 }
 
 def inside [launch_dir: path, home: path]: list<string> -> bool {
@@ -54,16 +84,22 @@ def flags [name: string]: any -> list<string> {
     default [] | each {|value| [$name $value] } | flatten
 }
 
-export def rule-args [launch_dir: path, home: path, secrets: list<string>]: list<record> -> list<string> {
+export def rule-args [
+    launch_dir: path
+    home: path
+    secrets: list<string>
+    unwritable: list<path>
+]: list<record> -> list<string> {
     where {|rule|
     (
       ($rule.launched_in? == null or ($rule.launched_in | inside $launch_dir $home))
       and ($rule.secret? == null or $rule.secret in $secrets)
+      and ($rule.host? == null or $rule.host == (sys host).hostname)
     )
   }
     | each {|rule|
     [
-      ...($rule.allow? | default [] | each { path expand } | flags '--allow')
+      ...($rule.allow? | default [] | each { grants-around ($in | path expand) $unwritable '--allow' '--allow-file' } | flatten)
       ...($rule.extends? | flags '--extends')
       ...($rule.credentials? | flags '--credential')
     ]
@@ -79,23 +115,50 @@ export def launch [
     --command: list<string>
 ] {
     let command = $command | default [$agent ...$args]
+    # nono skips grants for missing paths, and `mise run agent:prune` deletes this one
+    mkdir (
+        $env.XDG_DATA_HOME?
+        | default ($nu.home-dir | path join .local share)
+        | path join mise-agent
+    )
     with-env { AI_AGENT: $agent } {
-    ^mise x -- nono run --profile $agent ...(nono-args) ...$nono_args -- ...$command
+    ^mise x -- nono run --profile $agent ...(nono-args $agent) ...$nono_args -- ...$command
   }
 }
 
-export def nono-args []: nothing -> list<string> {
+export def nono-args [agent: string]: nothing -> list<string> {
 
     # physical paths, so prefix matching works through symlinks
     let home = $nu.home-dir | path expand
     let protected = [
         ($home | path join .nono)
         ($home | path join .local state nono)
+        ...(denied-paths $agent)
     ]
+    # Agents must not loosen their own sandbox. On macOS a seatbelt rule in the profile does this.
+    let unwritable = if $nu.os-info.name == linux {
+        [
+            .config
+            .dotfiles/.config
+            .dotfiles-private/home/.config
+            .dotfiles-private/work/.config
+        ]
+        | each {|dir| [agents profiles] | each {|sub| $home | path join $dir nono $sub } }
+        | flatten
+        | append $protected
+    } else { [] }
+    let launch_dir = pwd --physical
+    let cwd_grants = if $nu.os-info.name == linux {
+        grants-around $launch_dir $unwritable '--allow' '--allow-file'
+    } else {
+        [--allow-cwd]
+    }
     [
-        --allow-cwd
-        ...(read-grants $home $protected)
-        ...(rules | rule-args (pwd --physical) $home (available-secrets))
+        ...$cwd_grants
+        # Everything in $HOME is readable, except nono's own state, which it refuses to grant, and
+        # what the profile denies
+        ...(grants-around $home $protected '--read' '--read-file')
+        ...(rules | rule-args $launch_dir $home (available-secrets) $unwritable)
     ]
 }
 

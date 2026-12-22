@@ -28,7 +28,6 @@
     "ipc_mode": "full",
     "session_socket_auth": true,
   },
-  "workdir": { "access": "readwrite" },
   "filesystem": {
     "read": [
       "/usr/local/bin",
@@ -87,7 +86,8 @@
       "$XDG_CONFIG_HOME/fnox",
       // lease cache with the real tokens behind the phantom routes
       "$XDG_STATE_HOME/fnox",
-      "$WORKDIR/.env",
+      // Landlock can't hide a file inside the writable workdir
+      { "path": "$WORKDIR/.env", "when": "macos" },
     ],
     // Nx plugin workers use $TMPDIR/plugin*.sock
     "unix_socket_dir_bind": ["$TMPDIR"],
@@ -220,13 +220,7 @@
         },
       },
     },
-    // Go binaries (gh) ignore SSL_CERT_FILE on macOS and only trust the system trust store.
-    // "trusted" keeps one nono CA in the login Keychain (one prompt on first use).
-    "tls_intercept": {
-      "ca_lifecycle": "trusted",
-      "ca_validity": "30d",
-      "ca_env_vars": ["GIT_SSL_CAINFO"],
-    },
+    "tls_intercept": { "ca_env_vars": ["GIT_SSL_CAINFO"] },
     // Network is open apart from the proxy routes. For an allowlist ("developer" = LLM APIs,
     // package registries, GitHub, GitLab.com, docs), uncomment:
     // "network_profile": "developer",
@@ -237,14 +231,20 @@
   },
   "platform_overrides": {
     "macos": {
-      // seatbelt caps port ranges at 16,384 ports, so only connect gets localhost:*
-      "network": { "open_port": [0], "listen_port_range": [[3000, 9000]] },
+      "workdir": { "access": "readwrite" }, // on Linux mod.nu grants it
+      "network": {
+        // seatbelt caps port ranges at 16,384 ports, so only connect gets localhost:*
+        "open_port": [0],
+        "listen_port_range": [[3000, 9000]],
+        // Go binaries (gh) ignore SSL_CERT_FILE on macOS and only trust the system trust store.
+        // "trusted" keeps one nono CA in the login Keychain (one prompt on first use).
+        "tls_intercept": { "ca_lifecycle": "trusted", "ca_validity": "30d" },
+      },
     },
-    // UNTESTED. Landlock can't carve a deny out of a broader grant, so nono refuses to start when
-    // filesystem.deny overlaps an allow; supervised mode enforces those via seccomp-notify instead.
-    // The seatbelt rules above have no Linux equivalent: nono's own config stays writable there.
+    // Landlock can't carve a deny out of a broader grant, so mod.nu grants around denied paths.
     "linux": {
-      "security": { "capability_elevation": true },
+      // hides host sockets that lead out of the sandbox: Docker, D-Bus, systemd
+      "linux": { "isolate": { "mounts": true } },
       // Landlock has no localhost:* shorthand
       "network": { "open_port_range": [[1, 65535]] },
     },
