@@ -104,6 +104,18 @@ return {
                 icon = '',
             },
             {
+                '<Leader>N',
+                function()
+                    vim.g.notify_debug = not vim.g.notify_debug
+                    Snacks.notify(
+                        'Debug notifications '
+                            .. (vim.g.notify_debug and 'enabled' or 'disabled')
+                    )
+                end,
+                desc = 'Toggle debug notifications',
+                icon = '',
+            },
+            {
                 '<Leader>s',
                 function()
                     require('conf.snacks.lsp.workspace_symbols').pick()
@@ -639,7 +651,10 @@ return {
             input = { enabled = true },
             notifier = {
                 enabled = true,
-                level = vim.log.levels.INFO,
+                filter = function(notif)
+                    return vim.g.notify_debug
+                        or (notif.level ~= 'debug' and notif.level ~= 'trace')
+                end,
                 width = { min = 10, max = 0.4 },
                 icons = {
                     error = '',
