@@ -15,6 +15,12 @@ else
 	}, { confirm = false })
 end
 
+-- nil unless the build has the transcript view API: https://github.com/tontinton/maki/discussions/1785
+local calm_view = require("calm").setup({
+	show = { "question", "edit", "edit_lines", "multiedit", "write" },
+	verbs = { nu = "" },
+})
+
 maki.setup({
 	always_yolo = true,
 	always_thinking = true,
@@ -23,6 +29,7 @@ maki.setup({
 		flash_duration_ms = 5000,
 		theme = { light = "catppuccin_latte", dark = "catppuccin_macchiato" },
 		thinking_lines = 0,
+		transcript_view = calm_view,
 		tool_output_lines = {
 			bash = 0, -- nu tool
 			task = 5,
