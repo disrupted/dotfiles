@@ -2,7 +2,11 @@
 # Idempotent: rewritten files no longer match.
 
 def rewrite [file: path, pattern: string, replacement: string] {
-    open --raw $file | str replace --all --regex $pattern $replacement | save --force $file
+    let content = open --raw $file
+    let updated = $content | str replace --all --regex $pattern $replacement
+    if $updated != $content {
+        $updated | save --force $file
+    }
 }
 
 def main [] {
