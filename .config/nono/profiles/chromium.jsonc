@@ -1,0 +1,14 @@
+{
+  "$schema": "./.nono-profile.schema.json",
+  "meta": {
+    "name": "chromium",
+    "description": "Chromium with GPU access, for browser tests with Playwright",
+  },
+  "unsafe_macos_seatbelt_rules": [
+    // Chromium aborts if it can't register this service. The second name is the full browser, which
+    // Playwright uses outside of the headless shell.
+    "(allow mach-register (global-name-regex #\"^(org\\.chromium\\.Chromium|com\\.google\\.chrome\\.for\\.testing)\\.MachPortRendezvousServer\\.[0-9]+$\"))",
+    // Metal needs both. nono's allow_gpu only grants the first, which is not enough for Chromium.
+    "(allow iokit-open (iokit-user-client-class \"AGXDeviceUserClient\" \"IOSurfaceRootUserClient\"))",
+  ],
+}
