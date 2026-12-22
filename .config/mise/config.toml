@@ -75,7 +75,8 @@ superhtml = "latest"
 "http:pkl-lsp" = { version = "0.8.0-native", format = "zip", bin_path = "build/executable", rename_exe = "pkl-lsp", platforms = { macos-arm64 = { url = "https://api.github.com/repos/apple/pkl-lsp/actions/artifacts/11506096249/zip" }, linux-x64 = { url = "https://api.github.com/repos/apple/pkl-lsp/actions/artifacts/11506251195/zip" }, linux-arm64 = { url = "https://api.github.com/repos/apple/pkl-lsp/actions/artifacts/11506216550/zip" } } }
 "pypi:debugpy" = "latest"
 # hooks get no `_.path`, so `mise exec` puts the brew-installed nu on PATH
-"npm:@actions/languageserver" = { version = "latest", postinstall = { run = "MISE_EXEC_AUTO_INSTALL=0 mise exec -- nu $HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.nu", when = "always" } }
+# with the hook's global config override, the nested mise would treat conf.d as project config
+"npm:@actions/languageserver" = { version = "latest", postinstall = { run = "env -u MISE_GLOBAL_CONFIG_FILE -u MISE_CONFIG_FILE MISE_EXEC_AUTO_INSTALL=0 mise exec -- nu $HOME/.config/mise/scripts/overwrite-node-with-bun-runtime.nu", when = "always" } }
 "github:home-operations/yayamlls" = "latest"
 "aqua:ewhauser/shuck" = "latest"
 worktrunk = { version = "latest", workflow = "release.yaml" }
