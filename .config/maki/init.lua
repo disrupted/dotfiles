@@ -30,6 +30,7 @@ maki.setup({
 		theme = { light = "catppuccin_latte", dark = "catppuccin_macchiato" },
 		thinking_lines = 0,
 		transcript_view = calm_view,
+		message_layout = "gutter",
 		tool_output_lines = {
 			bash = 0, -- nu tool
 			task = 5,

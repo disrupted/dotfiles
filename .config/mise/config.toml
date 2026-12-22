@@ -47,7 +47,7 @@ docker-compose = { version = "latest", depends = [
 # bump together with mise (`mise self-update <version>`), then run `mise run agent:smoke-test`
 nono = "0.83.0"
 # until transcript views land upstream: https://github.com/tontinton/maki/discussions/1785
-"cargo:https://github.com/disrupted/maki" = { version = "tag:v0.8.1-calm.2", crate = "maki", depends = [
+"cargo:https://github.com/disrupted/maki" = { version = "tag:v0.8.2-calm.1", crate = "maki", depends = [
   "rust",
   "cmake",
 ] }
