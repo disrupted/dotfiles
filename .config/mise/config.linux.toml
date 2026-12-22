@@ -1,3 +1,6 @@
+[tools]
+"cargo:oo7-daemon" = "latest"
+
 [dotfile_groups.linux]
 root = "os/linux"
 target = "~"

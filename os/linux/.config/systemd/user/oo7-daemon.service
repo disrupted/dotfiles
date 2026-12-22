@@ -1,0 +1,15 @@
+# Keyring for headless machines, so fnox can store OAuth refresh tokens. Create the password once:
+# openssl rand -base64 32 | systemd-creds encrypt --user --name=oo7.keyring-encryption-password - ~/.config/credstore.encrypted/oo7.keyring-encryption-password
+[Unit]
+Description=Secret Service (oo7)
+ConditionPathExists=%E/credstore.encrypted/oo7.keyring-encryption-password
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.secrets
+# TODO: replace with ImportCredential= once systemd is 258 or newer
+ExecStart=/bin/sh -c 'p=$$(systemd-creds decrypt --user --name=oo7.keyring-encryption-password "%E/credstore.encrypted/oo7.keyring-encryption-password" -) && printf %%s "$$p" | "%h/.local/share/mise/installs/cargo-oo7-daemon/latest/bin/oo7-daemon" --login'
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
