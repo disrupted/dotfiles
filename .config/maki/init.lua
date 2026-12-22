@@ -216,6 +216,7 @@ maki.keymap.set({ "n", "i" }, "<C-b>", function()
 end, { desc = "Back to main chat" })
 
 require("shell_guard").setup({ "bash", "nu" })
+require("parent_instructions").setup()
 
 -- window title: "maki - <session title>"
 local function update_title(session_title: string?)
